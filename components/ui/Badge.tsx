@@ -26,7 +26,7 @@ const variantStyles: Record<BadgeVariant, string> = {
   // Navy corporativo de alta jerarquía
   navy: "bg-brand-navy/10 text-brand-navy border border-brand-navy/15 font-semibold",
   // Neutro para metadatos o etiquetas secundarias
-  neutral: "bg-slate-100 text-text-secondary border border-border-subtle",
+  neutral: "bg-slate-100 text-brand-navy font-semibold border border-border-subtle",
   // Advertencia / Consejo (contraste accesible garantizado)
   warning: "bg-amber-50 text-amber-900 border border-status-warning/40",
   // Precaución / Peligro

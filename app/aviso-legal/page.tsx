@@ -12,10 +12,10 @@ export default function AvisoLegalPage() {
         Aviso legal
       </h1>
       <div className="bg-white rounded-xl border border-border-subtle p-8 space-y-4">
-        <p className="text-sm text-text-secondary leading-relaxed">
+        <p className="text-sm text-brand-navy leading-relaxed">
           Este sitio web es un recurso informativo independiente dedicado a la ayuda técnica e informática para usuarios de Windows.
         </p>
-        <p className="text-xs text-text-secondary italic">
+        <p className="text-xs text-brand-navy italic">
           Los textos legales definitivos se incorporarán con los datos registrales y fiscales oficiales del titular en la fase correspondiente.
         </p>
       </div>

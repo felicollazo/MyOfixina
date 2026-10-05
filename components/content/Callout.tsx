@@ -23,14 +23,14 @@ const calloutConfigs: Record<CalloutType, CalloutConfig> = {
   // Consejo: Recomendaciones útiles de buenas prácticas
   tip: {
     defaultTitle: "Consejo práctico",
-    containerClass: "bg-emerald-50/70 border-emerald-500/80 text-emerald-950",
+    containerClass: "bg-emerald-50 border-emerald-500/40 text-emerald-950",
     borderClass: "border-l-4 border-l-emerald-600",
-    titleClass: "text-emerald-900",
-    badgeClass: "bg-emerald-100 text-emerald-800",
+    titleClass: "text-emerald-950",
+    badgeClass: "bg-emerald-100 text-emerald-900",
     role: "note",
     icon: (
       <svg
-        className="w-5 h-5 text-emerald-600 shrink-0"
+        className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"
         fill="none"
         viewBox="0 0 24 24"
         strokeWidth="2"
@@ -48,14 +48,14 @@ const calloutConfigs: Record<CalloutType, CalloutConfig> = {
   // Advertencia: Puntos importantes a tener en cuenta antes de actuar (#FFB300)
   warning: {
     defaultTitle: "Advertencia importante",
-    containerClass: "bg-amber-50/80 border-amber-500/80 text-amber-950",
+    containerClass: "bg-amber-50 border-amber-500/40 text-amber-950",
     borderClass: "border-l-4 border-l-amber-500",
-    titleClass: "text-amber-900",
-    badgeClass: "bg-amber-100 text-amber-900",
+    titleClass: "text-amber-950",
+    badgeClass: "bg-amber-100 text-amber-950",
     role: "region",
     icon: (
       <svg
-        className="w-5 h-5 text-amber-600 shrink-0"
+        className="w-5 h-5 text-amber-700 shrink-0 mt-0.5"
         fill="none"
         viewBox="0 0 24 24"
         strokeWidth="2"
@@ -73,14 +73,14 @@ const calloutConfigs: Record<CalloutType, CalloutConfig> = {
   // Precaución / Peligro: Riesgos en registro, pérdida de datos o reinicio forzado (#D32F2F)
   danger: {
     defaultTitle: "Precaución: acción crítica",
-    containerClass: "bg-red-50/80 border-red-500/80 text-red-950",
+    containerClass: "bg-red-50 border-red-500/40 text-red-950",
     borderClass: "border-l-4 border-l-red-600",
-    titleClass: "text-red-900",
-    badgeClass: "bg-red-100 text-red-900",
+    titleClass: "text-red-950",
+    badgeClass: "bg-red-100 text-red-950",
     role: "alert",
     icon: (
       <svg
-        className="w-5 h-5 text-red-600 shrink-0"
+        className="w-5 h-5 text-red-700 shrink-0 mt-0.5"
         fill="none"
         viewBox="0 0 24 24"
         strokeWidth="2"
@@ -114,17 +114,17 @@ export default function Callout({
     <aside
       role={config.role}
       aria-label={displayTitle}
-      className={`rounded-r-xl rounded-l-xs p-4 sm:p-5 my-5 border border-border-subtle/40 ${config.containerClass} ${config.borderClass} ${className}`.trim()}
+      className={`rounded-r-xl rounded-l-xs p-5 sm:p-6 my-6 border border-border-subtle ${config.containerClass} ${config.borderClass} ${className}`.trim()}
     >
-      <div className="flex items-start gap-3">
-        <div className="mt-0.5" aria-hidden="true">
+      <div className="flex items-start gap-3.5">
+        <div aria-hidden="true">
           {config.icon}
         </div>
         <div className="flex-1 min-w-0">
-          <p className={`font-heading font-bold text-sm sm:text-base ${config.titleClass} mb-1.5`}>
+          <p className={`font-heading font-bold text-base sm:text-lg ${config.titleClass} mb-2 tracking-tight`}>
             {displayTitle}
           </p>
-          <div className="text-sm leading-relaxed">{children}</div>
+          <div className="text-[15px] sm:text-base leading-[1.68]">{children}</div>
         </div>
       </div>
     </aside>

@@ -49,7 +49,7 @@ export default function SearchBar({
     >
       <div className="relative flex items-center bg-surface border-2 border-border-subtle rounded-2xl shadow-sm hover:border-brand-teal-dark/60 focus-within:border-brand-teal-dark focus-within:ring-4 focus-within:ring-brand-teal-dark/15 transition-all duration-150">
         {/* Icono de búsqueda visual */}
-        <div className="pl-4 sm:pl-5 text-text-secondary pointer-events-none" aria-hidden="true">
+        <div className="pl-4 sm:pl-5 text-brand-teal-dark pointer-events-none" aria-hidden="true">
           <svg
             className="w-5 h-5 sm:w-6 sm:h-6 text-brand-teal-dark"
             fill="none"
@@ -75,7 +75,7 @@ export default function SearchBar({
           autoFocus={autoFocus}
           autoComplete="off"
           spellCheck={false}
-          className="w-full py-4 pl-3 pr-24 sm:pr-28 text-base text-brand-navy placeholder:text-text-secondary/70 bg-transparent rounded-2xl focus:outline-none"
+          className="w-full py-4 pl-3 pr-24 sm:pr-28 text-base text-brand-navy placeholder:text-text-secondary bg-transparent rounded-2xl focus:outline-none"
           aria-label="Buscar soluciones o problemas técnicos"
         />
 
@@ -84,7 +84,7 @@ export default function SearchBar({
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-20 sm:right-24 p-1.5 text-text-secondary hover:text-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark rounded-full transition-colors"
+            className="absolute right-20 sm:right-24 p-1.5 text-brand-navy hover:text-brand-teal-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark rounded-full transition-colors"
             aria-label="Borrar texto de búsqueda"
           >
             <svg

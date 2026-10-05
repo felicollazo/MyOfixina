@@ -75,12 +75,12 @@ export default function AlmacenamientoPage() {
       <div className="mt-4 mb-10">
         <div className="inline-flex items-center gap-2 mb-3">
           <Badge variant="teal">Hub Temático V1</Badge>
-          <span className="text-xs text-text-secondary">Especialidad oficial</span>
+          <span className="text-xs font-medium text-brand-navy">Especialidad oficial</span>
         </div>
         <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mb-4">
           Almacenamiento y recuperación de datos
         </h1>
-        <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-3xl">
+        <p className="text-base sm:text-lg text-brand-navy leading-relaxed max-w-3xl">
           Centro de soluciones para problemas de acceso a unidades externas, memorias extraíbles y pérdida de archivos en Windows. Explicamos cómo diagnosticar el fallo y recuperar tus datos sin recurrir a formateos apresurados ni programas comerciales engañosos.
         </p>
       </div>
@@ -105,7 +105,7 @@ export default function AlmacenamientoPage() {
           >
             Áreas especializadas
           </h2>
-          <span className="text-xs text-text-secondary">4 áreas de cobertura</span>
+          <span className="text-xs font-medium text-brand-navy">4 áreas de cobertura</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -120,23 +120,23 @@ export default function AlmacenamientoPage() {
                   <Badge variant="teal" size="sm">
                     {cluster.badge}
                   </Badge>
-                  <span className="text-xs text-text-secondary font-mono">
+                  <span className="text-xs font-semibold font-mono text-brand-navy">
                     #{cluster.id}
                   </span>
                 </div>
                 <h3 className="font-heading text-lg font-bold text-brand-navy mb-2">
                   {cluster.title}
                 </h3>
-                <p className="text-sm text-text-secondary leading-relaxed mb-5">
+                <p className="text-sm text-brand-navy leading-relaxed mb-5">
                   {cluster.description}
                 </p>
               </div>
 
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-text-secondary/80 mb-2.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2.5">
                   Problemas en cobertura y validación:
                 </h4>
-                <ul className="space-y-1.5 text-xs text-brand-navy/90">
+                <ul className="space-y-1.5 text-xs sm:text-sm text-brand-navy">
                   {cluster.topics.map((topic, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="text-brand-teal-dark font-bold">•</span>
@@ -152,7 +152,7 @@ export default function AlmacenamientoPage() {
 
       {/* Estado del catálogo y primera guía */}
       <section className="mt-14 pt-8 border-t border-border-subtle" aria-labelledby="catalogo-heading">
-        <div className="bg-slate-50/80 rounded-xl border border-border-subtle p-6 sm:p-8">
+        <div className="bg-slate-50 rounded-xl border border-border-subtle p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">
@@ -161,7 +161,7 @@ export default function AlmacenamientoPage() {
               <h3 id="catalogo-heading" className="font-heading font-bold text-lg text-brand-navy mt-1 mb-2">
                 Próxima guía en validación: Quitar protección contra escritura en USB
               </h3>
-              <p className="text-sm text-text-secondary max-w-2xl leading-relaxed">
+              <p className="text-sm text-brand-navy max-w-2xl leading-relaxed">
                 Estamos completando la auditoría de búsqueda y pruebas de comandos con Windows 10 y Windows 11 para publicar la solución definitiva.
               </p>
             </div>

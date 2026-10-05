@@ -131,7 +131,7 @@ export default function MobileNav() {
         aria-label="Menú principal de navegación móvil"
       >
         <div className="flex flex-col gap-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary px-3 mb-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-navy px-3 mb-2">
             Áreas de Almacenamiento
           </p>
           {NAV_ITEMS.map((item) => {
@@ -148,7 +148,7 @@ export default function MobileNav() {
                 }`}
               >
                 <span className="text-base font-medium">{item.name}</span>
-                <span className="text-xs text-text-secondary">{item.description}</span>
+                <span className="text-xs text-brand-navy font-normal">{item.description}</span>
               </Link>
             );
           })}
@@ -165,14 +165,14 @@ export default function MobileNav() {
           <Link
             href="/sobre-nosotros"
             onClick={closeMenu}
-            className="flex items-center min-h-[44px] px-3 text-sm text-text-secondary hover:text-brand-navy transition-colors"
+            className="flex items-center min-h-[44px] px-3 text-sm font-medium text-brand-navy hover:text-brand-teal-dark transition-colors"
           >
             Sobre MyOfixina
           </Link>
           <Link
             href="/contacto"
             onClick={closeMenu}
-            className="flex items-center min-h-[44px] px-3 text-sm text-text-secondary hover:text-brand-navy transition-colors"
+            className="flex items-center min-h-[44px] px-3 text-sm font-medium text-brand-navy hover:text-brand-teal-dark transition-colors"
           >
             Contacto y Soporte
           </Link>

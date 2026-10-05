@@ -11,7 +11,7 @@ export default function Footer() {
           {/* Columna de Marca y Propósito (2 columnas en lg) */}
           <div className="lg:col-span-2 flex flex-col gap-4">
             <Logo />
-            <p className="text-sm text-text-secondary max-w-sm leading-relaxed">
+            <p className="text-sm text-brand-navy max-w-sm leading-relaxed">
               Soluciones directas, verificadas y seguras para problemas de almacenamiento, unidades USB, tarjetas SD, discos y recuperación de archivos en Windows.
             </p>
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-brand-teal-dark bg-quick-answer-bg/60 border border-brand-teal-dark/20 rounded-full px-3 py-1 w-fit">
@@ -37,7 +37,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/almacenamiento#usb"
-                  className="text-text-secondary hover:text-brand-teal-dark transition-colors"
+                  className="text-brand-navy hover:text-brand-teal-dark transition-colors"
                 >
                   Memorias USB
                 </Link>
@@ -45,7 +45,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/almacenamiento#sd"
-                  className="text-text-secondary hover:text-brand-teal-dark transition-colors"
+                  className="text-brand-navy hover:text-brand-teal-dark transition-colors"
                 >
                   Tarjetas SD / MicroSD
                 </Link>
@@ -53,7 +53,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/almacenamiento#discos"
-                  className="text-text-secondary hover:text-brand-teal-dark transition-colors"
+                  className="text-brand-navy hover:text-brand-teal-dark transition-colors"
                 >
                   Discos HDD / SSD
                 </Link>
@@ -61,7 +61,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/almacenamiento#recuperacion"
-                  className="text-text-secondary hover:text-brand-teal-dark transition-colors"
+                  className="text-brand-navy hover:text-brand-teal-dark transition-colors"
                 >
                   Recuperación de archivos
                 </Link>
@@ -78,7 +78,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/sobre-nosotros"
-                  className="text-text-secondary hover:text-brand-teal-dark transition-colors"
+                  className="text-brand-navy hover:text-brand-teal-dark transition-colors"
                 >
                   Sobre MyOfixina
                 </Link>
@@ -86,18 +86,18 @@ export default function Footer() {
               <li>
                 <Link
                   href="/contacto"
-                  className="text-text-secondary hover:text-brand-teal-dark transition-colors"
+                  className="text-brand-navy hover:text-brand-teal-dark transition-colors"
                 >
                   Contacto y soporte
                 </Link>
               </li>
               <li>
-                <span className="text-text-secondary/70 text-xs italic">
+                <span className="text-text-secondary text-xs italic">
                   Windows (Próximamente)
                 </span>
               </li>
               <li>
-                <span className="text-text-secondary/70 text-xs italic">
+                <span className="text-text-secondary text-xs italic">
                   Herramientas (Próximamente)
                 </span>
               </li>
@@ -113,7 +113,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/aviso-legal"
-                  className="text-text-secondary hover:text-brand-teal-dark transition-colors"
+                  className="text-brand-navy hover:text-brand-teal-dark transition-colors"
                 >
                   Aviso legal
                 </Link>
@@ -121,7 +121,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/privacidad"
-                  className="text-text-secondary hover:text-brand-teal-dark transition-colors"
+                  className="text-brand-navy hover:text-brand-teal-dark transition-colors"
                 >
                   Política de privacidad
                 </Link>
@@ -129,7 +129,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/cookies"
-                  className="text-text-secondary hover:text-brand-teal-dark transition-colors"
+                  className="text-brand-navy hover:text-brand-teal-dark transition-colors"
                 >
                   Política de cookies
                 </Link>

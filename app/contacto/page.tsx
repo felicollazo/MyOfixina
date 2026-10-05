@@ -12,7 +12,7 @@ export default function ContactoPage() {
         Contacto y soporte
       </h1>
       <div className="bg-white rounded-xl border border-border-subtle p-8 space-y-4">
-        <p className="text-sm text-text-secondary leading-relaxed">
+        <p className="text-sm text-brand-navy leading-relaxed">
           ¿Tienes alguna duda sobre alguna de nuestras guías o sugerencia para MyOfixina?
         </p>
         <p className="text-sm text-brand-navy">

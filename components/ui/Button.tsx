@@ -30,7 +30,7 @@ const variantClasses: Record<ButtonVariant, string> = {
     "bg-action-lime text-brand-navy font-bold hover:bg-action-lime-hover shadow-xs active:translate-y-[1px]",
   // Secundario: Superficie blanca con borde sutil y acento en hover
   secondary:
-    "bg-surface text-brand-navy font-semibold border border-border-subtle hover:border-brand-teal-dark hover:text-brand-teal-dark hover:bg-slate-50/80 active:translate-y-[1px]",
+    "bg-surface text-brand-navy font-semibold border border-border-subtle hover:border-brand-teal-dark hover:text-brand-teal-dark hover:bg-slate-50 active:translate-y-[1px]",
   // Contorno: Borde y texto en Teal oscuro corporativo
   outline:
     "bg-transparent text-brand-teal-dark font-semibold border border-brand-teal-dark hover:bg-brand-teal-dark hover:text-white active:translate-y-[1px]",

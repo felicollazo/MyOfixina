@@ -6,7 +6,7 @@
   --color-brand-teal-light: #00B487;
   --color-action-lime: #8BC34A;
   --color-action-lime-hover: #7CB342;
-  --color-text-secondary: #455A64;
+  --color-text-secondary: #1E2E3E;
 
   --color-canvas: #ECEFF1;
   --color-surface: #FFFFFF;
@@ -29,7 +29,7 @@ body {
   background-color: #ECEFF1;
   color: #0B2038;
   font-family: var(--font-body);
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

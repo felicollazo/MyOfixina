@@ -35,21 +35,21 @@ export default function Header() {
 
             {/* Áreas preparadas para expansión sin protagonismo inicial */}
             <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-text-secondary select-none"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-brand-navy select-none"
               title="Área en preparación para futuras fases"
             >
               <span>Windows</span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.2 rounded bg-slate-100 text-text-secondary/80">
+              <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-navy/10 text-brand-navy">
                 Próximamente
               </span>
             </span>
 
             <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-text-secondary select-none"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-brand-navy select-none"
               title="Herramientas web de diagnóstico en preparación"
             >
               <span>Herramientas</span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.2 rounded bg-slate-100 text-text-secondary/80">
+              <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-navy/10 text-brand-navy">
                 Próximamente
               </span>
             </span>
@@ -63,11 +63,11 @@ export default function Header() {
           {/* Enlace/Botón visual a búsqueda desktop */}
           <Link
             href="/buscar"
-            className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-text-secondary bg-slate-100 hover:bg-slate-200/80 hover:text-brand-navy rounded-full border border-border-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-brand-navy bg-surface hover:border-brand-teal-dark hover:text-brand-teal-dark rounded-full border border-border-subtle shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
             aria-label="Buscar soluciones para USB, discos o archivos"
           >
             <svg
-              className="w-3.5 h-3.5 text-text-secondary"
+              className="w-3.5 h-3.5 text-brand-teal-dark"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth="2"

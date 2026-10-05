@@ -15,10 +15,10 @@ export default function SobreNosotrosPage() {
         <p className="text-base text-brand-navy leading-relaxed font-medium">
           MyOfixina nace con una filosofía fundamental: <strong>Ayudar primero. Monetizar después.</strong>
         </p>
-        <p className="text-sm text-text-secondary leading-relaxed">
+        <p className="text-sm text-brand-navy leading-relaxed">
           Queremos ser ese informático de confianza que sabe lo que hace y te explica cómo solucionar el problema de tu ordenador sin hacerte sentir culpable ni perdido.
         </p>
-        <p className="text-xs text-text-secondary italic pt-4 border-t border-border-subtle">
+        <p className="text-xs text-brand-navy italic pt-4 border-t border-border-subtle">
           La información institucional y del equipo se completará en la fase de contenidos definitiva.
         </p>
       </div>

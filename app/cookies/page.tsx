@@ -12,10 +12,10 @@ export default function CookiesPage() {
         Política de cookies
       </h1>
       <div className="bg-white rounded-xl border border-border-subtle p-8 space-y-4">
-        <p className="text-sm text-text-secondary leading-relaxed">
+        <p className="text-sm text-brand-navy leading-relaxed">
           En esta versión inicial del MVP, MyOfixina no utiliza cookies de seguimiento publicitario de terceros ni almacena identificadores sin consentimiento.
         </p>
-        <p className="text-xs text-text-secondary italic">
+        <p className="text-xs text-brand-navy italic">
           El panel de configuración y la política detallada de cookies se actualizarán en el momento en que se incorporen servicios que las requieran.
         </p>
       </div>

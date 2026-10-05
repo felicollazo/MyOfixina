@@ -35,7 +35,7 @@ export default async function BuscarPage({ searchParams }: BuscarPageProps) {
         <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy mb-3">
           {currentQuery ? `Buscando soluciones para "${currentQuery}"` : "Buscar soluciones"}
         </h1>
-        <p className="text-sm sm:text-base text-text-secondary">
+        <p className="text-sm sm:text-base text-brand-navy">
           Escribe el síntoma de tu memoria USB, tarjeta SD o disco para localizar la guía correspondiente.
         </p>
       </div>
@@ -54,7 +54,7 @@ export default async function BuscarPage({ searchParams }: BuscarPageProps) {
           <h2 className="font-heading font-bold text-lg text-brand-navy mb-2">
             Índice de artículos en preparación
           </h2>
-          <p className="text-sm text-text-secondary leading-relaxed mb-6">
+          <p className="text-sm text-brand-navy leading-relaxed mb-6">
             Actualmente nos encontramos en la fase de validación de laboratorio de las primeras guías de almacenamiento. El motor de búsqueda local se activará con el primer lote editorial auditado.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -64,7 +64,7 @@ export default async function BuscarPage({ searchParams }: BuscarPageProps) {
             >
               ← Volver al inicio
             </Link>
-            <span className="text-text-secondary/50">•</span>
+            <span className="text-border-subtle select-none">•</span>
             <Link
               href="/almacenamiento"
               className="text-xs font-semibold text-brand-teal-dark hover:underline"
@@ -75,7 +75,7 @@ export default async function BuscarPage({ searchParams }: BuscarPageProps) {
         </div>
       ) : (
         <div className="space-y-4 max-w-2xl mx-auto">
-          <p className="text-xs font-bold uppercase tracking-wider text-text-secondary">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-navy">
             Consultas habituales de almacenamiento:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -85,7 +85,7 @@ export default async function BuscarPage({ searchParams }: BuscarPageProps) {
             >
               <span className="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">USB</span>
               <p className="font-bold text-brand-navy group-hover:text-brand-teal-dark text-sm mt-1">Quitar protección contra escritura</p>
-              <p className="text-xs text-text-secondary mt-1">La unidad está bloqueada y no permite guardar datos.</p>
+              <p className="text-xs text-brand-navy mt-1">La unidad está bloqueada y no permite guardar datos.</p>
             </Link>
             <Link
               href="/buscar?q=USB+pide+formatear"
@@ -93,7 +93,7 @@ export default async function BuscarPage({ searchParams }: BuscarPageProps) {
             >
               <span className="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">Unidades</span>
               <p className="font-bold text-brand-navy group-hover:text-brand-teal-dark text-sm mt-1">El USB pide formatear</p>
-              <p className="text-xs text-text-secondary mt-1">Cómo recuperar el acceso sin perder los archivos.</p>
+              <p className="text-xs text-brand-navy mt-1">Cómo recuperar el acceso sin perder los archivos.</p>
             </Link>
           </div>
         </div>

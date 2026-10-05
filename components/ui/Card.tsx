@@ -74,7 +74,7 @@ export function CardDescription({
 }) {
   return (
     <p
-      className={`text-sm text-text-secondary leading-relaxed mt-2 ${className}`}
+      className={`text-sm text-brand-navy leading-relaxed mt-2 ${className}`}
     >
       {children}
     </p>
@@ -90,7 +90,7 @@ export function CardMeta({
 }) {
   return (
     <div
-      className={`flex flex-wrap items-center gap-3 text-xs text-text-secondary mt-4 pt-3 border-t border-border-subtle/60 ${className}`}
+      className={`flex flex-wrap items-center gap-3 text-xs sm:text-[13px] font-medium text-brand-navy mt-4 pt-3 border-t border-border-subtle ${className}`}
     >
       {children}
     </div>
