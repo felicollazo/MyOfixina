@@ -1,21 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Inter } from "next/font/google";
+import { Space_Grotesk, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SkipLink from "../components/layout/SkipLink";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
   display: "swap",
 });
 
@@ -28,22 +35,22 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://myofixina.com"),
   title: {
-    default: "MyOfixina — Almacenamiento, USB y Recuperación de Datos en Windows",
+    default: "MyOfixina — Taller Digital de Optimización de PC y Hardware",
     template: "%s | MyOfixina",
   },
   description:
-    "Soluciones técnicas, directas y seguras para problemas de memorias USB, tarjetas SD, discos duros y recuperación de archivos en Windows sin formatear.",
+    "Guías quirúrgicas de hardware, estabilidad de frametimes, diagnóstico de cuellos de botella y afinado de Windows basadas en telemetría real y pruebas de laboratorio.",
   applicationName: "MyOfixina",
   authors: [{ name: "MyOfixina" }],
   generator: "Next.js",
   keywords: [
-    "recuperar archivos",
-    "usb no aparece",
-    "quitar proteccion contra escritura",
-    "tarjeta sd corrupta",
-    "recuperar fotos borradas",
-    "disco duro no detectado",
-    "almacenamiento windows",
+    "optimizar pc",
+    "undervolting gpu",
+    "curvas de ventilador",
+    "reducir latencia dpc",
+    "mejorar frametimes",
+    "hardware pc",
+    "diagnostico rendimiento windows",
   ],
   creator: "MyOfixina",
   publisher: "MyOfixina",
@@ -57,15 +64,15 @@ export const metadata: Metadata = {
     locale: "es_ES",
     url: "https://myofixina.com",
     siteName: "MyOfixina",
-    title: "MyOfixina — Almacenamiento, USB y Recuperación de Datos en Windows",
+    title: "MyOfixina — Taller Digital de Optimización de PC y Hardware",
     description:
-      "Soluciones técnicas, directas y seguras para problemas de memorias USB, tarjetas SD, discos duros y recuperación de archivos en Windows.",
+      "Guías técnicas sin bloatware: optimización de GPU, CPU, latencias y sistemas operativos con telemetría verificada.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MyOfixina — Almacenamiento, USB y Recuperación de Datos en Windows",
+    title: "MyOfixina — Taller Digital de Optimización de PC y Hardware",
     description:
-      "Soluciones directas y seguras para problemas de memorias USB, tarjetas SD y recuperación de archivos en Windows.",
+      "Guías técnicas y diagnóstico de hardware sin software milagroso ni bloatware.",
   },
   robots: {
     index: true,
@@ -81,9 +88,9 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${poppins.variable} ${inter.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-canvas text-brand-navy font-body">
+      <body className="min-h-full flex flex-col bg-background text-on-surface font-sans selection:bg-secondary-container selection:text-on-secondary-container">
         <SkipLink />
         <Header />
         <main id="main-content" className="flex-1 w-full">

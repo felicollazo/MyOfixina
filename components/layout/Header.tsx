@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import Logo from "../ui/Logo";
 import MobileNav from "./MobileNav";
+import { IconSearch } from "../ui/Icons";
 
 interface NavLinkProps {
   href: string;
@@ -11,7 +14,7 @@ function NavLink({ href, children }: NavLinkProps) {
   return (
     <Link
       href={href}
-      className="text-sm font-medium text-brand-navy hover:text-brand-teal-dark px-3 py-2 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
+      className="relative px-3 py-1.5 font-headline text-[13px] font-semibold text-on-surface-variant hover:text-primary transition-all duration-200 rounded-lg hover:bg-surface-subtle active:scale-95"
     >
       {children}
     </Link>
@@ -20,70 +23,62 @@ function NavLink({ href, children }: NavLinkProps) {
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-xs border-b border-border-subtle">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Lado izquierdo: Logotipo */}
-        <div className="flex items-center gap-8">
+    <header
+      id="main-nav-bar"
+      className="sticky top-0 z-50 bg-surface-canvas/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-border-hairline/60 transition-all duration-300"
+    >
+      <div className="h-16 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-4">
+        {/* Lado izquierdo: Logotipo oficial e indicador de taller */}
+        <div className="flex items-center gap-6 shrink-0">
           <Logo />
-
-          {/* Navegación desktop alineada con la arquitectura V1 */}
-          <nav
-            className="hidden md:flex items-center gap-1"
-            aria-label="Navegación principal"
-          >
-            <NavLink href="/almacenamiento">Almacenamiento</NavLink>
-
-            {/* Áreas preparadas para expansión sin protagonismo inicial */}
-            <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-brand-navy select-none"
-              title="Área en preparación para futuras fases"
-            >
-              <span>Windows</span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-navy/10 text-brand-navy">
-                Próximamente
-              </span>
+          <div className="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded bg-surface-subtle border border-border-hairline cursor-default">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-telemetry-emerald opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-telemetry-emerald"></span>
             </span>
-
-            <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-brand-navy select-none"
-              title="Herramientas web de diagnóstico en preparación"
-            >
-              <span>Herramientas</span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-navy/10 text-brand-navy">
-                Próximamente
-              </span>
+            <span className="font-mono text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">
+              Guías prácticas para PC
             </span>
-
-            <NavLink href="/sobre-nosotros">Sobre nosotros</NavLink>
-          </nav>
+          </div>
         </div>
 
-        {/* Lado derecho: Acceso a búsqueda y menú móvil */}
-        <div className="flex items-center gap-3">
-          {/* Enlace/Botón visual a búsqueda desktop */}
+        {/* Buscador central enlazado a la ruta real /buscar */}
+        <div className="flex-1 max-w-md hidden lg:block">
           <Link
             href="/buscar"
-            className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-brand-navy bg-surface hover:border-brand-teal-dark hover:text-brand-teal-dark rounded-full border border-border-subtle shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-dark"
-            aria-label="Buscar soluciones para USB, discos o archivos"
+            className="group relative flex items-center w-full px-3 py-1.5 rounded bg-surface-subtle hover:bg-surface-canvas border border-transparent hover:border-border-hairline text-on-surface-variant transition-all shadow-inner"
+            aria-label="Buscar guías y soluciones en MyOfixina"
           >
-            <svg
-              className="w-3.5 h-3.5 text-brand-teal-dark"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="2"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
-              />
-            </svg>
-            <span>Buscar problema...</span>
+            <IconSearch className="w-4 h-4 mr-2.5 text-on-surface-variant group-hover:text-secondary transition-colors" />
+            <span className="font-body text-xs text-on-surface-variant/80 group-hover:text-on-surface flex-1">
+              Buscar qué le pasa a tu PC...
+            </span>
+            <span className="font-mono text-[11px] text-on-surface-variant px-1.5 py-0.5 rounded bg-surface-variant/60 group-hover:bg-secondary group-hover:text-on-secondary transition-colors select-none">
+              /
+            </span>
           </Link>
+        </div>
 
-          {/* Menú móvil hamburguesa */}
+        {/* Navegación editorial aprobada */}
+        <nav
+          className="hidden md:flex items-center gap-1 sm:gap-1.5"
+          aria-label="Navegación principal"
+        >
+          <NavLink href="/#areas">¿Qué mejorar?</NavLink>
+          <NavLink href="/#guias">Guías</NavLink>
+          <NavLink href="/rendimiento/mejorar-pc-antiguo-sin-gastar-dinero">PC antiguo</NavLink>
+          <NavLink href="/sobre-nosotros">Sobre nosotros</NavLink>
+        </nav>
+
+        {/* Acceso móvil y buscador móvil */}
+        <div className="flex items-center gap-2">
+          <Link
+            href="/buscar"
+            className="lg:hidden p-2 text-on-surface-variant hover:text-primary rounded-lg hover:bg-surface-subtle transition-colors"
+            aria-label="Buscar"
+          >
+            <IconSearch className="w-5 h-5" />
+          </Link>
           <MobileNav />
         </div>
       </div>
