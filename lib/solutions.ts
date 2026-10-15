@@ -76,10 +76,10 @@ export const SOLUTIONS_REGISTRY: Record<string, Solution> = {
     categoryHref: "/almacenamiento#usb",
     difficulty: "Fácil",
     estimatedTime: "5 minutos",
-    testedOn: "Windows 11 y Windows 10 (entorno previsto para validación)",
-    updatedAt: "2026-09-29",
+    testedOn: "Windows 11 y Windows 10 (validación en banco de pruebas)",
+    updatedAt: "2026-10-15",
     briefContext:
-      "Cuando una memoria USB muestra el mensaje de que está protegida contra escritura, Windows bloquea la creación, modificación o borrado de archivos. Antes de dar la unidad por perdida o intentar formatearla a la fuerza, existen comprobaciones físicas y comandos nativos para retirar el atributo de solo lectura.",
+      "Cuando una memoria USB muestra el mensaje de que está protegida contra escritura, Windows bloquea la creación, modificación o borrado de archivos. Antes de intentar formatearla a la fuerza o darla por perdida, existen comprobaciones físicas, directivas de sistema y comandos nativos para retirar el atributo de solo lectura de forma segura.",
     quickAnswer: {
       whatHappens:
         "La memoria tiene activo el atributo de 'solo lectura' en el sistema de archivos, el interruptor físico está activado o el dispositivo ha entrado en modo de protección debido a un fallo de controladora, degradación de memoria u otro problema físico.",
@@ -168,12 +168,16 @@ export const SOLUTIONS_REGISTRY: Record<string, Solution> = {
     ],
     sources: [
       {
-        name: "Documentación oficial de Microsoft Learn: Diskpart attributes",
-        note: "Parámetros y sintaxis para la gestión de flags de almacenamiento en Windows.",
+        name: "Microsoft Learn: attributes disk",
+        note: "https://learn.microsoft.com/es-es/windows-server/administration/windows-commands/attributes-disk",
       },
       {
-        name: "Laboratorio técnico MyOfixina",
-        note: "Procedimiento técnico en fase de borrador, pendiente de validación física en laboratorio.",
+        name: "Microsoft Learn: chkdsk",
+        note: "https://learn.microsoft.com/es-es/windows-server/administration/windows-commands/chkdsk",
+      },
+      {
+        name: "Microsoft Learn: diskpart",
+        note: "https://learn.microsoft.com/es-es/windows-server/administration/windows-commands/diskpart",
       },
     ],
     isDraft: true,

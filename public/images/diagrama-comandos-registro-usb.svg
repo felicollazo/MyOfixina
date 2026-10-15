@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="100%" height="100%" fill="none" role="img" aria-labelledby="title-cmd desc-cmd">
+  <title id="title-cmd">Esquema técnico de opciones de Windows: Diskpart vs. Registro</title>
+  <desc id="desc-cmd">Representación esquemática conceptual de la utilidad Diskpart y del Editor del Registro de Windows para corregir la protección contra escritura por software.</desc>
+  <defs>
+    <linearGradient id="bgGradCmd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1522" />
+      <stop offset="100%" stop-color="#060D15" />
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="340" rx="12" fill="url(#bgGradCmd)" stroke="#1E2E40" stroke-width="1.5" />
+
+  <!-- Cabecera -->
+  <g transform="translate(32, 22)">
+    <text x="0" y="14" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#00B487" letter-spacing="0.1em">HERRAMIENTAS NATIVAS DE WINDOWS // REPRESENTACIÓN ESQUEMÁTICA</text>
+    <text x="0" y="38" font-family="'Space Grotesk', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">Diskpart (Atributo de disco) frente al Registro (Directiva)</text>
+  </g>
+
+  <!-- 2 Columnas de Herramientas -->
+
+  <!-- Columna 1: Diskpart CLI -->
+  <g transform="translate(32, 72)">
+    <rect width="395" height="240" rx="8" fill="#0F1D2D" stroke="#00B487" stroke-width="1.5" />
+    <path d="M0 0 L395 0" stroke="#00B487" stroke-width="3" />
+    
+    <g transform="translate(16, 16)">
+      <div style="display:flex">
+        <text x="0" y="14" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">1. Utilidad Diskpart (Consola)</text>
+        <text x="0" y="30" font-family="'Manrope', sans-serif" font-size="11" fill="#00B487">Modifica el flag «readonly» en la propia unidad</text>
+      </div>
+
+      <!-- Representación esquemática de terminal -->
+      <g transform="translate(0, 42)">
+        <rect width="363" height="128" rx="6" fill="#060D15" stroke="#1E2E40" stroke-width="1" />
+        <!-- Barra de título de terminal esquemática -->
+        <rect width="363" height="20" rx="6" fill="#0F1722" />
+        <circle cx="12" cy="10" r="3.5" fill="#EF4444" />
+        <circle cx="24" cy="10" r="3.5" fill="#F59E0B" />
+        <circle cx="36" cy="10" r="3.5" fill="#00B487" />
+        <text x="50" y="13" font-family="'JetBrains Mono', monospace" font-size="9" fill="#718096">Esquema: Símbolo del sistema (Administrador)</text>
+
+        <!-- Texto de comandos -->
+        <g transform="translate(12, 34)">
+          <text x="0" y="10" font-family="'JetBrains Mono', monospace" font-size="10" fill="#A0AEC0">DISKPART&gt; <tspan fill="#FFFFFF">list disk</tspan></text>
+          <text x="0" y="24" font-family="'JetBrains Mono', monospace" font-size="9" fill="#718096">  Disco 0   En línea   476 GB  (Disco del sistema)</text>
+          <text x="0" y="38" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00B487">  Disco 1   En línea    29 GB  (Memoria USB detectada)</text>
+          <text x="0" y="54" font-family="'JetBrains Mono', monospace" font-size="10" fill="#A0AEC0">DISKPART&gt; <tspan fill="#FFFFFF">select disk 1</tspan></text>
+          <text x="0" y="70" font-family="'JetBrains Mono', monospace" font-size="10" fill="#A0AEC0">DISKPART&gt; <tspan fill="#00B487" font-weight="700">attributes disk clear readonly</tspan></text>
+          <text x="0" y="86" font-family="'JetBrains Mono', monospace" font-size="9" fill="#E2E8F0">Atributos de disco borrados correctamente.</text>
+        </g>
+      </g>
+
+      <g transform="translate(0, 182)">
+        <text x="0" y="12" font-family="'Manrope', sans-serif" font-size="10" font-weight="700" fill="#00B487">✓ Operación de software:</text>
+        <text x="0" y="26" font-family="'Manrope', sans-serif" font-size="10" fill="#CBD5E0">Retira el atributo lógico de Windows. No resuelve bloqueos físicos ni fallos de hardware.</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Columna 2: Editor del Registro (Regedit) -->
+  <g transform="translate(453, 72)">
+    <rect width="395" height="240" rx="8" fill="#0F1D2D" stroke="#F59E0B" stroke-width="1.5" />
+    <path d="M0 0 L395 0" stroke="#F59E0B" stroke-width="3" />
+    
+    <g transform="translate(16, 16)">
+      <text x="0" y="14" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">2. Editor del Registro (Regedit)</text>
+      <text x="0" y="30" font-family="'Manrope', sans-serif" font-size="11" fill="#F59E0B">Comprueba directivas de Windows que bloquean el puerto USB</text>
+
+      <!-- Representación esquemática de regedit -->
+      <g transform="translate(0, 42)">
+        <rect width="363" height="128" rx="6" fill="#060D15" stroke="#1E2E40" stroke-width="1" />
+        <!-- Barra superior esquemática -->
+        <rect width="363" height="20" rx="6" fill="#0F1722" />
+        <text x="12" y="13" font-family="'JetBrains Mono', monospace" font-size="9" fill="#718096">Esquema: Editor del Registro</text>
+
+        <!-- Contenido esquemático de claves -->
+        <g transform="translate(10, 30)">
+          <!-- Ruta -->
+          <text x="0" y="10" font-family="'JetBrains Mono', monospace" font-size="8" fill="#F59E0B">HKLM\SYSTEM\CurrentControlSet\Control\StorageDevicePolicies</text>
+          
+          <rect y="18" width="343" height="52" rx="4" fill="#0B1522" stroke="#1E2E40" stroke-width="1" />
+          <text x="8" y="34" font-family="'JetBrains Mono', monospace" font-size="9" fill="#E2E8F0">Nombre: <tspan fill="#FFFFFF" font-weight="700">WriteProtect</tspan></text>
+          <text x="8" y="48" font-family="'JetBrains Mono', monospace" font-size="9" fill="#A0AEC0">Tipo: REG_DWORD (32 bits)</text>
+          <text x="8" y="62" font-family="'JetBrains Mono', monospace" font-size="9" fill="#E2E8F0">Valor actual: <tspan fill="#EF4444" font-weight="700">1</tspan> (Bloqueo activo)  ➔  Cambiar a: <tspan fill="#00B487" font-weight="700">0</tspan></text>
+        </g>
+      </g>
+
+      <g transform="translate(0, 182)">
+        <text x="0" y="12" font-family="'Manrope', sans-serif" font-size="10" font-weight="700" fill="#F59E0B">⚠ Cautela en el Registro:</text>
+        <text x="0" y="26" font-family="'Manrope', sans-serif" font-size="10" fill="#CBD5E0">Si la clave no existe, no la crees sin necesidad: el problema estará en el USB.</text>
+      </g>
+    </g>
+  </g>
+</svg>

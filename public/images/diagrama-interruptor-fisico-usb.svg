@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="100%" height="100%" fill="none" role="img" aria-labelledby="title-switch desc-switch">
+  <title id="title-switch">Anatomía del interruptor físico: ¿Tiene tu unidad un bloqueo manual?</title>
+  <desc id="desc-switch">Esquema visual que explica los tres tipos de dispositivos: adaptadores SD con pestaña deslizante LOCK, pendrives específicos con interruptor físico, y memorias USB convencionales que carecen de interruptor mecánico.</desc>
+  <defs>
+    <linearGradient id="bgGradSwitch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1522" />
+      <stop offset="100%" stop-color="#060D15" />
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="340" rx="12" fill="url(#bgGradSwitch)" stroke="#1E2E40" stroke-width="1.5" />
+
+  <!-- Cabecera -->
+  <g transform="translate(32, 24)">
+    <text x="0" y="14" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#00B487" letter-spacing="0.1em">INSPECCIÓN MECÁNICA // DISPOSITIVOS DE ALMACENAMIENTO</text>
+    <text x="0" y="38" font-family="'Space Grotesk', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">¿Dónde está el interruptor físico? (Y por qué la mayoría no lo tiene)</text>
+  </g>
+
+  <!-- 3 Paneles comparativos -->
+
+  <!-- Panel 1: Adaptador SD con Pestaña Lock -->
+  <g transform="translate(32, 75)">
+    <rect width="258" height="235" rx="8" fill="#0F1D2D" stroke="#1E2E40" stroke-width="1.5" />
+    <path d="M0 0 L258 0" stroke="#00B487" stroke-width="3" />
+    
+    <g transform="translate(16, 16)">
+      <text x="0" y="15" font-family="'Space Grotesk', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1. Adaptador SD / MicroSD</text>
+      <text x="0" y="32" font-family="'Manrope', sans-serif" font-size="11" fill="#00B487" font-weight="600">Muy frecuente si usas tarjeta</text>
+
+      <!-- Gráfico esquemático de tarjeta SD -->
+      <g transform="translate(48, 44)">
+        <rect width="130" height="85" rx="6" fill="#0B1522" stroke="#2D3748" stroke-width="1" />
+        <path d="M110 0 L130 20 L130 85 L0 85 L0 0 Z" fill="#121820" />
+        <!-- Pestaña lateral -->
+        <rect x="-6" y="24" width="8" height="16" rx="2" fill="#F59E0B" />
+        <text x="8" y="36" font-family="'JetBrains Mono', monospace" font-size="8" fill="#F59E0B" font-weight="700">LOCK ▲</text>
+        <text x="25" y="65" font-family="'JetBrains Mono', monospace" font-size="10" fill="#718096">SD CARD</text>
+      </g>
+
+      <g transform="translate(0, 142)">
+        <text x="0" y="14" font-family="'Manrope', sans-serif" font-size="11" fill="#E2E8F0">Tiene una muesca o pestaña lateral.</text>
+        <text x="0" y="30" font-family="'Manrope', sans-serif" font-size="11" fill="#E2E8F0">Si está desplazada hacia abajo,</text>
+        <text x="0" y="46" font-family="'Manrope', sans-serif" font-size="11" font-weight="700" fill="#00B487">empújala hacia arriba para liberar.</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Panel 2: Pendrives especiales con switch -->
+  <g transform="translate(311, 75)">
+    <rect width="258" height="235" rx="8" fill="#0F1D2D" stroke="#1E2E40" stroke-width="1.5" />
+    <path d="M0 0 L258 0" stroke="#F59E0B" stroke-width="3" />
+    
+    <g transform="translate(16, 16)">
+      <text x="0" y="15" font-family="'Space Grotesk', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2. Pendrives con Switch Físico</text>
+      <text x="0" y="32" font-family="'Manrope', sans-serif" font-size="11" fill="#F59E0B" font-weight="600">Poco común (modelos técnicos)</text>
+
+      <!-- Gráfico esquemático de USB con switch -->
+      <g transform="translate(38, 44)">
+        <!-- Conector USB -->
+        <rect x="0" y="28" width="30" height="30" rx="2" fill="#718096" />
+        <rect x="6" y="34" width="8" height="6" fill="#0B1522" />
+        <rect x="6" y="46" width="8" height="6" fill="#0B1522" />
+        <!-- Cuerpo USB -->
+        <rect x="30" y="18" width="120" height="50" rx="5" fill="#0B1522" stroke="#2D3748" stroke-width="1" />
+        <!-- Micro interruptor -->
+        <rect x="75" y="14" width="28" height="8" rx="2" fill="#202A36" stroke="#F59E0B" stroke-width="1" />
+        <circle cx="83" cy="18" r="3" fill="#F59E0B" />
+        <text x="50" y="58" font-family="'JetBrains Mono', monospace" font-size="8" fill="#A0AEC0">SWITCH LOCK</text>
+      </g>
+
+      <g transform="translate(0, 142)">
+        <text x="0" y="14" font-family="'Manrope', sans-serif" font-size="11" fill="#E2E8F0">Modelos específicos de seguridad</text>
+        <text x="0" y="30" font-family="'Manrope', sans-serif" font-size="11" fill="#E2E8F0">(unidades cifradas o técnicas) llevan un</text>
+        <text x="0" y="46" font-family="'Manrope', sans-serif" font-size="11" font-weight="700" fill="#F59E0B">microinterruptor en el lateral.</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Panel 3: Memorias USB Estándar (Sin Switch) -->
+  <g transform="translate(590, 75)">
+    <rect width="258" height="235" rx="8" fill="#0F1D2D" stroke="#1E2E40" stroke-width="1.5" />
+    <path d="M0 0 L258 0" stroke="#718096" stroke-width="3" />
+    
+    <g transform="translate(16, 16)">
+      <text x="0" y="15" font-family="'Space Grotesk', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3. Memorias USB Estándar</text>
+      <text x="0" y="32" font-family="'Manrope', sans-serif" font-size="11" fill="#A0AEC0" font-weight="600">Diseño convencional de consumo</text>
+
+      <!-- Gráfico esquemático de USB estándar monobloque -->
+      <g transform="translate(38, 44)">
+        <!-- Conector USB -->
+        <rect x="0" y="28" width="30" height="30" rx="2" fill="#718096" />
+        <rect x="6" y="34" width="8" height="6" fill="#0B1522" />
+        <rect x="6" y="46" width="8" height="6" fill="#0B1522" />
+        <!-- Cuerpo USB continuo sellado -->
+        <rect x="30" y="18" width="120" height="50" rx="5" fill="#0B1522" stroke="#2D3748" stroke-width="1" />
+        <text x="45" y="47" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#4A5568">CARCASA SELLADA</text>
+        <!-- Icono de "No switch" -->
+        <circle cx="130" cy="43" r="10" fill="#202A36" stroke="#EF4444" stroke-width="1" />
+        <line x1="124" y1="37" x2="136" y2="49" stroke="#EF4444" stroke-width="1.5" />
+      </g>
+
+      <g transform="translate(0, 142)">
+        <text x="0" y="14" font-family="'Manrope', sans-serif" font-size="11" fill="#E2E8F0">La gran mayoría de pendrives</text>
+        <text x="0" y="30" font-family="'Manrope', sans-serif" font-size="11" fill="#CBD5E0"><tspan font-weight="700" fill="#FFFFFF">NO tienen</tspan> ningún botón físico.</text>
+        <text x="0" y="46" font-family="'Manrope', sans-serif" font-size="11" font-weight="700" fill="#F59E0B">El bloqueo es lógico o por hardware.</text>
+      </g>
+    </g>
+  </g>
+</svg>

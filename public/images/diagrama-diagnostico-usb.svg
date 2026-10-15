@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="100%" height="100%" fill="none" role="img" aria-labelledby="title-diag desc-diag">
+  <title id="title-diag">Diagnóstico inicial: Orígenes de la protección contra escritura en USB</title>
+  <desc id="desc-diag">Esquema comparativo que clasifica el bloqueo en tres causas fundamentales: interruptor físico mecánico, directiva o atributo lógico de Windows, y modo de protección por degradación física de la memoria NAND.</desc>
+  <defs>
+    <linearGradient id="bgGradDiag" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1522" />
+      <stop offset="100%" stop-color="#060D15" />
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="340" rx="12" fill="url(#bgGradDiag)" stroke="#1E2E40" stroke-width="1.5" />
+
+  <!-- Cabecera de telemetría -->
+  <g transform="translate(32, 24)">
+    <text x="0" y="14" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#00B487" letter-spacing="0.1em">DIAGNÓSTICO TÉCNICO // CLASIFICACIÓN DE CAUSAS</text>
+    <text x="0" y="38" font-family="'Space Grotesk', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">¿Por qué una memoria USB no permite escribir ni borrar?</text>
+  </g>
+
+  <!-- 3 Columnas de Diagnóstico -->
+
+  <!-- Columna 1: Bloqueo Físico Mecánico -->
+  <g transform="translate(32, 75)">
+    <rect width="258" height="235" rx="8" fill="#0F1D2D" stroke="#00B487" stroke-width="1.5" />
+    <path d="M0 0 L258 0" stroke="#00B487" stroke-width="3" />
+    
+    <g transform="translate(16, 18)">
+      <rect width="80" height="18" rx="3" fill="#0B2038" />
+      <text x="6" y="13" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#00B487">NIVEL 1: FÍSICO</text>
+      
+      <text x="0" y="44" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Pestaña o Switch LOCK</text>
+      <text x="0" y="62" font-family="'Manrope', sans-serif" font-size="11" fill="#A0AEC0">Interruptor mecánico exterior</text>
+
+      <g transform="translate(0, 74)">
+        <rect width="226" height="42" rx="4" fill="#0B1522" />
+        <text x="10" y="18" font-family="'Manrope', sans-serif" font-size="11" fill="#E2E8F0">Típico en adaptadores SD</text>
+        <text x="10" y="33" font-family="'Manrope', sans-serif" font-size="10" fill="#718096">y pendrives profesionales con switch.</text>
+      </g>
+
+      <g transform="translate(0, 126)">
+        <text x="0" y="14" font-family="'Manrope', sans-serif" font-size="11" font-weight="600" fill="#00B487">Diagnóstico:</text>
+        <text x="0" y="30" font-family="'Manrope', sans-serif" font-size="11" fill="#CBD5E0">Se resuelve deslizando la</text>
+        <text x="0" y="45" font-family="'Manrope', sans-serif" font-size="11" fill="#CBD5E0">pestaña a posición abierta.</text>
+        <text x="0" y="62" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#00B487">100% Reversible • Sin riesgo</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Columna 2: Bloqueo Lógico del Sistema (Windows) -->
+  <g transform="translate(311, 75)">
+    <rect width="258" height="235" rx="8" fill="#0F1D2D" stroke="#F59E0B" stroke-width="1.5" />
+    <path d="M0 0 L258 0" stroke="#F59E0B" stroke-width="3" />
+    
+    <g transform="translate(16, 18)">
+      <rect width="88" height="18" rx="3" fill="#0B2038" />
+      <text x="6" y="13" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#F59E0B">NIVEL 2: LÓGICO</text>
+      
+      <text x="0" y="44" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Directiva o Atributo OS</text>
+      <text x="0" y="62" font-family="'Manrope', sans-serif" font-size="11" fill="#A0AEC0">Flags de disco o políticas del registro</text>
+
+      <g transform="translate(0, 74)">
+        <rect width="226" height="42" rx="4" fill="#0B1522" />
+        <text x="10" y="18" font-family="'Manrope', sans-serif" font-size="11" fill="#E2E8F0">Atributo «readonly» en Diskpart</text>
+        <text x="10" y="33" font-family="'Manrope', sans-serif" font-size="10" fill="#718096">o clave StorageDevicePolicies en Regedit.</text>
+      </g>
+
+      <g transform="translate(0, 126)">
+        <text x="0" y="14" font-family="'Manrope', sans-serif" font-size="11" font-weight="600" fill="#F59E0B">Diagnóstico:</text>
+        <text x="0" y="30" font-family="'Manrope', sans-serif" font-size="11" fill="#CBD5E0">Se corrige retirando el flag</text>
+        <text x="0" y="45" font-family="'Manrope', sans-serif" font-size="11" fill="#CBD5E0">o restaurando el valor a 0.</text>
+        <text x="0" y="62" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#F59E0B">Reversible • Requiere cautela</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Columna 3: Fallo de Hardware / Modo Solo Lectura NAND -->
+  <g transform="translate(590, 75)">
+    <rect width="258" height="235" rx="8" fill="#0F1D2D" stroke="#EF4444" stroke-width="1.5" />
+    <path d="M0 0 L258 0" stroke="#EF4444" stroke-width="3" />
+    
+    <g transform="translate(16, 18)">
+      <rect width="98" height="18" rx="3" fill="#0B2038" />
+      <text x="6" y="13" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#EF4444">NIVEL 3: HARDWARE</text>
+      
+      <text x="0" y="44" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Modo Failsafe de la NAND</text>
+      <text x="0" y="62" font-family="'Manrope', sans-serif" font-size="11" fill="#A0AEC0">Bloqueo preventivo de la controladora</text>
+
+      <g transform="translate(0, 74)">
+        <rect width="226" height="42" rx="4" fill="#0B1522" />
+        <text x="10" y="18" font-family="'Manrope', sans-serif" font-size="11" fill="#E2E8F0">Agotamiento de ciclos de celda</text>
+        <text x="10" y="33" font-family="'Manrope', sans-serif" font-size="10" fill="#718096">o firmware en modo lectura permanente.</text>
+      </g>
+
+      <g transform="translate(0, 126)">
+        <text x="0" y="14" font-family="'Manrope', sans-serif" font-size="11" font-weight="600" fill="#EF4444">Diagnóstico:</text>
+        <text x="0" y="30" font-family="'Manrope', sans-serif" font-size="11" fill="#CBD5E0">Protege los archivos legibles.</text>
+        <text x="0" y="45" font-family="'Manrope', sans-serif" font-size="11" fill="#CBD5E0">No se soluciona por software.</text>
+        <text x="0" y="62" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#EF4444">Irreversible • Respaldar datos</text>
+      </g>
+    </g>
+  </g>
+</svg>
