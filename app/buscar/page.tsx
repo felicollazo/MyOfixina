@@ -80,12 +80,12 @@ export default async function BuscarPage({ searchParams }: BuscarPageProps) {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link
-              href="/buscar?q=Quitar+proteccion+contra+escritura"
-              className="p-4 bg-surface rounded-xl border border-border-subtle hover:border-brand-teal-dark transition-all text-left group"
+              href="/buscar?q=Mejorar+PC+lento"
+              className="p-4 bg-surface rounded-xl border border-border-subtle hover:border-emerald-600 transition-all text-left group"
             >
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">USB</span>
-              <p className="font-bold text-brand-navy group-hover:text-brand-teal-dark text-sm mt-1">Quitar protección contra escritura</p>
-              <p className="text-xs text-brand-navy mt-1">La unidad está bloqueada y no permite guardar datos.</p>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Rendimiento</span>
+              <p className="font-bold text-slate-900 group-hover:text-emerald-600 text-sm mt-1">Mejorar PC lento</p>
+              <p className="text-xs text-slate-600 mt-1">Aceleración de arranque y optimización sin programas milagro.</p>
             </Link>
             <Link
               href="/buscar?q=USB+pide+formatear"

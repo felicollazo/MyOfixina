@@ -150,27 +150,27 @@ export default function AlmacenamientoPage() {
         </div>
       </section>
 
-      {/* Estado del catálogo y primera guía */}
+      {/* Estado del catálogo */}
       <section className="mt-14 pt-8 border-t border-border-subtle" aria-labelledby="catalogo-heading">
         <div className="bg-slate-50 rounded-xl border border-border-subtle p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">
-                En proceso editorial y verificación
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
+                Almacenamiento y Mantenimiento
               </span>
-              <h3 id="catalogo-heading" className="font-heading font-bold text-lg text-brand-navy mt-1 mb-2">
-                Próxima guía en validación: Quitar protección contra escritura en USB
+              <h3 id="catalogo-heading" className="font-heading font-bold text-lg text-slate-900 mt-1 mb-2">
+                ¿Problemas de espacio o lentitud en tus discos?
               </h3>
-              <p className="text-sm text-brand-navy max-w-2xl leading-relaxed">
-                Estamos completando la auditoría de búsqueda y pruebas de comandos con Windows 10 y Windows 11 para publicar la solución definitiva.
+              <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
+                Revisa el estado de tu almacenamiento principal con nuestro diagnóstico guiado o consulta nuestra guía paso a paso para optimizar el rendimiento.
               </p>
             </div>
             <div className="shrink-0">
               <Link
-                href="/quitar-proteccion-escritura-usb"
-                className="inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold bg-white text-brand-navy border border-border-subtle hover:border-brand-teal-dark hover:text-brand-teal-dark rounded-lg transition-colors shadow-2xs"
+                href="/pc-setup"
+                className="inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold bg-white text-slate-900 border border-slate-300 hover:border-emerald-500 hover:text-emerald-600 rounded-lg transition-colors shadow-2xs"
               >
-                Ver borrador de plantilla →
+                Diagnóstico de PC →
               </Link>
             </div>
           </div>

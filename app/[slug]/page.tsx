@@ -18,9 +18,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const slugs = getAllSolutionSlugs().filter(
-    (slug) => slug !== "quitar-proteccion-escritura-usb"
-  );
+  const slugs = getAllSolutionSlugs();
   return slugs.map((slug) => ({ slug }));
 }
 

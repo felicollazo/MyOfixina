@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import PcSetupWizard from "@/components/pc-setup/PcSetupWizard";
+import PcRecognitionWizard from "@/components/pc-setup/PcRecognitionWizard";
 
 export const metadata: Metadata = {
-  title: "PC Setup — Conoce tu PC. Mejora con criterio",
+  title: "Reconocimiento y Diagnóstico de PC — MyOfixina",
   description:
-    "Herramienta interactiva de diagnóstico personalizado para tu ordenador: analiza tus componentes, revisa ajustes de Windows y genera un plan de mantenimiento a medida sin programas milagro.",
+    "Reconoce tu PC y descubre cómo mejorarlo. Test interactivo de 12 preguntas para obtener un diagnóstico orientativo con recomendaciones seguras y adaptadas a tu equipo.",
   alternates: {
     canonical: "https://myofixina.com/pc-setup",
   },
   openGraph: {
-    title: "MyOfixina PC Setup — Conoce tu PC. Mejora con criterio",
+    title: "Reconocimiento y Diagnóstico de PC — MyOfixina",
     description:
-      "Diagnóstico guiado y personalizado para poner a punto tu equipo con reglas técnicas transparentes y recomendaciones seguras paso a paso.",
+      "Responde a 12 preguntas sobre tu equipo y obtén un diagnóstico orientativo con recomendaciones adaptadas a tus necesidades.",
     url: "https://myofixina.com/pc-setup",
     type: "website",
     locale: "es_ES",
@@ -19,16 +19,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MyOfixina PC Setup — Conoce tu PC. Mejora con criterio",
+    title: "Reconocimiento y Diagnóstico de PC — MyOfixina",
     description:
-      "Herramienta interactiva de diagnóstico técnico sin descargas ni falsos escaneos.",
+      "Diagnóstico determinista y seguro de tu ordenador sin instalaciones ni descargas.",
   },
 };
 
 export default function PcSetupPage() {
   return (
-    <div className="w-full min-h-screen bg-background">
-      <PcSetupWizard />
+    <div className="w-full min-h-screen bg-white">
+      <PcRecognitionWizard />
     </div>
   );
 }

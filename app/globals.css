@@ -2,71 +2,72 @@
 @import "tailwindcss";
 
 @theme {
-  --font-headline: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-headline: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Modern Hardware Editorial Color Tokens */
-  --color-primary: #000715;
-  --color-primary-container: #0B2038;
+  /* Modern Clean Editorial Color Tokens (V2) */
+  --color-primary: #0F172A;
+  --color-primary-container: #1E293B;
   --color-on-primary: #FFFFFF;
-  --color-on-primary-container: #7588A5;
+  --color-on-primary-container: #94A3B8;
 
-  --color-secondary: #006B54;
-  --color-secondary-container: #8BF3D1;
+  --color-secondary: #059669;
+  --color-secondary-container: #D1FAE5;
   --color-on-secondary: #FFFFFF;
-  --color-on-secondary-container: #007058;
+  --color-on-secondary-container: #065F46;
 
-  --color-tertiary: #000905;
-  --color-tertiary-container: #002519;
+  --color-tertiary: #0F172A;
+  --color-tertiary-container: #1E293B;
   --color-on-tertiary: #FFFFFF;
-  --color-on-tertiary-container: #009973;
+  --color-on-tertiary-container: #10B981;
 
-  --color-telemetry-emerald: #00B487;
+  --color-telemetry-emerald: #10B981;
   --color-telemetry-amber: #F59E0B;
   --color-telemetry-crimson: #EF4444;
 
-  --color-background: #F8F9FF;
-  --color-on-background: #141C26;
+  --color-background: #FFFFFF;
+  --color-on-background: #0F172A;
 
-  --color-surface: #F8F9FF;
-  --color-on-surface: #141C26;
-  --color-on-surface-variant: #44474D;
-  --color-surface-variant: #DBE3F1;
+  --color-surface: #F8FAFC;
+  --color-on-surface: #0F172A;
+  --color-on-surface-variant: #475569;
+  --color-surface-variant: #E2E8F0;
   --color-surface-canvas: #FFFFFF;
-  --color-surface-subtle: #F4F7F9;
-  --color-surface-dim: #D3DAE9;
-  --color-surface-bright: #F8F9FF;
+  --color-surface-subtle: #F1F5F9;
+  --color-surface-dim: #E2E8F0;
+  --color-surface-bright: #FFFFFF;
   --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #EFF4FF;
-  --color-surface-container: #E6EEFD;
-  --color-surface-container-high: #E1E9F7;
-  --color-surface-container-highest: #DBE3F1;
+  --color-surface-container-low: #F8FAFC;
+  --color-surface-container: #F1F5F9;
+  --color-surface-container-high: #E2E8F0;
+  --color-surface-container-highest: #CBD5E1;
 
-  --color-surface-tech-dark: #0B1522;
-  --color-surface-tech-terminal: #060D15;
+  --color-surface-tech-dark: #0F172A;
+  --color-surface-tech-terminal: #020617;
 
-  --color-outline: #74777E;
-  --color-outline-variant: #C4C6CE;
+  --color-outline: #64748B;
+  --color-outline-variant: #CBD5E1;
   --color-border-hairline: #E2E8F0;
-  --color-border-tech: #1E2E40;
+  --color-border-tech: #1E293B;
 
-  /* Legacy brand compatibility for existing articles and components */
-  --color-brand-navy: #0B2038;
-  --color-brand-teal-dark: #209477;
-  --color-brand-teal-light: #00B487;
-  --color-action-lime: #8BC34A;
-  --color-action-lime-hover: #7CB342;
-  --color-text-secondary: #44474D;
-  --color-canvas: #F8F9FF;
+  /* Brand compatibility tokens */
+  --color-brand-navy: #0F172A;
+  --color-brand-teal-dark: #059669;
+  --color-brand-teal-light: #10B981;
+  --color-action-lime: #10B981;
+  --color-action-lime-hover: #059669;
+  --color-text-secondary: #475569;
+  --color-canvas: #FFFFFF;
   --color-surface-legacy: #FFFFFF;
   --color-border-subtle: #E2E8F0;
-  --color-quick-answer-bg: #EFF4FF;
-  --color-quick-answer-border: #00B487;
+  --color-quick-answer-bg: #F0FDF4;
+  --color-quick-answer-border: #10B981;
   --color-status-warning: #F59E0B;
   --color-status-danger: #EF4444;
 
-  --font-heading: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --spacing-gutter: 1.5rem;
   --spacing-gutter-mobile: 1rem;
@@ -90,74 +91,74 @@ body {
 }
 
 body {
-  background-color: #F8F9FF;
-  color: #141C26;
-  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #FAFAFA;
+  color: #1E293B;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Headings con jerarquía potente según escala de Stitch MCP */
+/* Headings con jerarquía clara y tipografía Inter */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #000715;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0F172A;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 /* Clases editoriales de lectura técnica y artículos */
 .editorial-h1 {
-  font-family: var(--font-space-grotesk), sans-serif;
-  font-size: clamp(1.75rem, 3.2vw + 0.5rem, 3.125rem); /* 28px móvil -> 50px escritorio */
-  font-weight: 700;
-  line-height: 1.18;
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(1.75rem, 3.2vw + 0.5rem, 3rem);
+  font-weight: 800;
+  line-height: 1.16;
   letter-spacing: -0.025em;
-  color: #000715;
+  color: #0F172A;
   word-break: break-word;
 }
 
 .editorial-h2 {
-  font-family: var(--font-space-grotesk), sans-serif;
-  font-size: clamp(1.375rem, 2vw + 0.5rem, 2rem); /* 22px móvil -> 32px escritorio */
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(1.375rem, 2vw + 0.5rem, 1.875rem);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  color: #000715;
+  color: #0F172A;
 }
 
 .editorial-h3 {
-  font-family: var(--font-space-grotesk), sans-serif;
-  font-size: clamp(1.125rem, 1.2vw + 0.5rem, 1.375rem); /* 18px móvil -> 22px escritorio */
-  font-weight: 700;
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(1.125rem, 1.2vw + 0.5rem, 1.35rem);
+  font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.015em;
-  color: #000715;
+  color: #0F172A;
 }
 
 .editorial-lead {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.0625rem, 1vw + 0.2rem, 1.25rem); /* 17px móvil -> 20px escritorio */
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(1.0625rem, 1vw + 0.2rem, 1.25rem);
   font-weight: 400;
   line-height: 1.65;
-  color: #2D3748;
+  color: #334155;
 }
 
 .editorial-body {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1rem, 0.3vw + 0.95rem, 1.125rem); /* 16px móvil -> 18px escritorio */
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(1rem, 0.3vw + 0.95rem, 1.0625rem);
   font-weight: 400;
   line-height: 1.72;
-  color: #141C26;
+  color: #1E293B;
   max-width: 72ch;
 }
 
 .editorial-meta {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   font-weight: 500;
-  color: #44474D;
+  color: #64748B;
 }
 
 /* Accessible focus outline */

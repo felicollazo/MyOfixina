@@ -47,8 +47,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/quitar-proteccion-escritura-usb" className="hover:text-telemetry-emerald transition-colors">
-                  Memoria USB protegida
+                <Link href="/pc-setup" className="hover:text-telemetry-emerald transition-colors">
+                  Reconocimiento de PC
                 </Link>
               </li>
             </ul>
