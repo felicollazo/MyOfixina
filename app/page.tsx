@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import HeroV2 from "@/components/home/HeroV2";
+import FloatingTechBackground from "@/components/ui/FloatingTechBackground";
 import { IconArrowRight, IconCheck, IconShieldCheck } from "@/components/ui/Icons";
 
 /**
@@ -30,7 +31,24 @@ const PUBLISHED_ARTICLES: PublishedArticleItem[] = [
 
 export default function Home() {
   return (
-    <div className="flex flex-col w-full bg-white min-h-screen">
+    <div className="flex flex-col w-full bg-[#0B1220] text-white min-h-screen relative overflow-hidden">
+      {/* Ilustraciones tecnológicas lineales flotantes en contorno verde esmeralda */}
+      <FloatingTechBackground />
+
+      {/* Luces ambientales lentas y discretas de fondo tecnológico */}
+      <div
+        className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[130px] pointer-events-none anim-ambient-glow"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-[40%] right-[-10%] w-[500px] h-[500px] bg-teal-500/5 rounded-full blur-[140px] pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-[10%] left-[-5%] w-[600px] h-[600px] bg-emerald-500/8 rounded-full blur-[130px] pointer-events-none"
+        aria-hidden="true"
+      />
+
       {/* =========================================================================
           1. HERO PRINCIPAL CENTRADO (V2)
           «Haz que tu PC vaya mejor, sin gastar de más.»
@@ -40,24 +58,25 @@ export default function Home() {
       {/* =========================================================================
           2. ARTÍCULOS PUBLICADOS EN CUADRÍCULA
           Estructura estricta: Imagen, Título, Descripción breve y Enlace de lectura.
+          (Tarjetas y composición mantenidas 100% intactas)
          ========================================================================= */}
-      <section id="articulos" className="w-full py-16 sm:py-20 bg-slate-50/60 border-b border-slate-200/80">
+      <section id="articulos" className="w-full py-16 sm:py-20 relative bg-slate-900/30 border-y border-slate-800/80 backdrop-blur-xs">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 block mb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 block mb-1 font-mono">
                 Publicaciones MyOfixina
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 Artículos y guías paso a paso
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-sm sm:text-right">
+            <p className="text-xs sm:text-sm text-slate-400 max-w-sm sm:text-right">
               Instrucciones directas, seguras y comprobadas en bancos de pruebas reales.
             </p>
           </div>
 
-          {/* Cuadrícula de tarjetas */}
+          {/* Cuadrícula de tarjetas — diseño y composición originales intactos */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {PUBLISHED_ARTICLES.map((article) => (
               <article
@@ -113,11 +132,11 @@ export default function Home() {
           3. ACCESO AL RECONOCIMIENTO DEL ORDENADOR (V2)
           «Reconoce tu PC y descubre cómo mejorarlo.»
          ========================================================================= */}
-      <section className="w-full py-16 sm:py-24 bg-white">
+      <section className="w-full py-16 sm:py-24 relative bg-transparent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white p-8 sm:p-12 shadow-xl border border-slate-700/60">
+          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900/95 to-slate-950 text-white p-8 sm:p-12 shadow-2xl border border-slate-700/80">
             {/* Detalles luminosos de fondo */}
-            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-teal-500/10 rounded-full blur-2xl pointer-events-none" />
 
             <div className="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto space-y-6">
@@ -126,8 +145,8 @@ export default function Home() {
                 <span className="font-semibold tracking-wider uppercase">Diagnóstico interactivo</span>
               </div>
 
-              {/* Titular exacto */}
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+              {/* Titular exacto con contraste garantizado en cualquier fondo */}
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-sm">
                 Reconoce tu PC y descubre cómo mejorarlo.
               </h2>
 
@@ -138,15 +157,15 @@ export default function Home() {
 
               {/* Puntos de confianza del test */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full pt-2 text-xs font-mono text-slate-300">
-                <div className="flex items-center justify-center gap-2 p-2 rounded-xl bg-slate-800/60 border border-slate-700/60">
+                <div className="flex items-center justify-center gap-2 p-2 rounded-xl bg-slate-800/70 border border-slate-700/70">
                   <IconCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>12 preguntas</span>
                 </div>
-                <div className="flex items-center justify-center gap-2 p-2 rounded-xl bg-slate-800/60 border border-slate-700/60">
+                <div className="flex items-center justify-center gap-2 p-2 rounded-xl bg-slate-800/70 border border-slate-700/70">
                   <IconCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Sin instalaciones</span>
                 </div>
-                <div className="flex items-center justify-center gap-2 p-2 rounded-xl bg-slate-800/60 border border-slate-700/60">
+                <div className="flex items-center justify-center gap-2 p-2 rounded-xl bg-slate-800/70 border border-slate-700/70">
                   <IconShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>100% privado en tu navegador</span>
                 </div>
@@ -156,7 +175,7 @@ export default function Home() {
               <div className="pt-4">
                 <Link
                   href="/pc-setup"
-                  className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base transition-all duration-200 shadow-lg hover:shadow-emerald-600/30 active:scale-98 gap-3 group"
+                  className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base transition-all duration-200 shadow-xl shadow-emerald-950/50 hover:shadow-emerald-600/30 active:scale-98 gap-3 group"
                 >
                   <span>Comenzar reconocimiento</span>
                   <IconArrowRight className="w-5 h-5 text-emerald-100 group-hover:translate-x-1 transition-transform" />

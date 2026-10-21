@@ -281,7 +281,7 @@ export default async function SolutionPage({ params }: PageProps) {
               {/* 8. Diagnóstico de fallos persistentes (SI NO FUNCIONA) */}
               {persistentItems.length > 0 && (
                 <section
-                  className="mb-12 bg-amber-50 border border-amber-500/40 rounded-2xl p-6 sm:p-8"
+                  className="mb-12 bg-amber-950/40 border border-amber-500/40 rounded-2xl p-6 sm:p-8"
                   aria-labelledby="si-no-funciona-heading"
                 >
                   <div className="flex items-center gap-3 mb-3">
@@ -293,12 +293,12 @@ export default async function SolutionPage({ params }: PageProps) {
                     </span>
                     <h2
                       id="si-no-funciona-heading"
-                      className="font-heading font-bold text-xl sm:text-2xl text-amber-950 tracking-tight"
+                      className="font-heading font-bold text-xl sm:text-2xl text-amber-300 tracking-tight"
                     >
                       ¿Sigue sin funcionar? Diagnóstico de fallos persistentes
                     </h2>
                   </div>
-                  <div className="space-y-3 text-base sm:text-lg text-amber-950 leading-[1.7]">
+                  <div className="space-y-3 text-base sm:text-lg text-amber-100 leading-[1.7]">
                     {persistentItems.map((item, i) => (
                       <p key={i} className="leading-relaxed">
                         {item}

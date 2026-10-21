@@ -152,23 +152,23 @@ export default function AlmacenamientoPage() {
 
       {/* Estado del catálogo */}
       <section className="mt-14 pt-8 border-t border-border-subtle" aria-labelledby="catalogo-heading">
-        <div className="bg-slate-50 rounded-xl border border-border-subtle p-6 sm:p-8">
+        <div className="bg-[#111827] rounded-xl border border-slate-800 p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
                 Almacenamiento y Mantenimiento
               </span>
-              <h3 id="catalogo-heading" className="font-heading font-bold text-lg text-slate-900 mt-1 mb-2">
+              <h3 id="catalogo-heading" className="font-heading font-bold text-lg text-white mt-1 mb-2">
                 ¿Problemas de espacio o lentitud en tus discos?
               </h3>
-              <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
+              <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
                 Revisa el estado de tu almacenamiento principal con nuestro diagnóstico guiado o consulta nuestra guía paso a paso para optimizar el rendimiento.
               </p>
             </div>
             <div className="shrink-0">
               <Link
                 href="/pc-setup"
-                className="inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold bg-white text-slate-900 border border-slate-300 hover:border-emerald-500 hover:text-emerald-600 rounded-lg transition-colors shadow-2xs"
+                className="inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors shadow-2xs"
               >
                 Diagnóstico de PC →
               </Link>

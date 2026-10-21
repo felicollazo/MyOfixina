@@ -58,7 +58,7 @@ export function CardTitle({
 }) {
   return (
     <h3
-      className={`font-heading font-bold text-lg text-brand-navy group-hover:text-brand-teal-dark transition-colors tracking-tight ${className}`}
+      className={`font-heading font-bold text-lg text-white group-hover:text-emerald-400 transition-colors tracking-tight ${className}`}
     >
       {children}
     </h3>
@@ -74,7 +74,7 @@ export function CardDescription({
 }) {
   return (
     <p
-      className={`text-sm text-brand-navy leading-relaxed mt-2 ${className}`}
+      className={`text-sm text-slate-300 leading-relaxed mt-2 ${className}`}
     >
       {children}
     </p>
@@ -90,7 +90,7 @@ export function CardMeta({
 }) {
   return (
     <div
-      className={`flex flex-wrap items-center gap-3 text-xs sm:text-[13px] font-medium text-brand-navy mt-4 pt-3 border-t border-border-subtle ${className}`}
+      className={`flex flex-wrap items-center gap-3 text-xs sm:text-[13px] font-medium text-slate-400 mt-4 pt-3 border-t border-slate-800 ${className}`}
     >
       {children}
     </div>

@@ -23,14 +23,14 @@ const calloutConfigs: Record<CalloutType, CalloutConfig> = {
   // Consejo: Recomendaciones útiles de buenas prácticas
   tip: {
     defaultTitle: "Consejo práctico",
-    containerClass: "bg-emerald-50 border-emerald-500/40 text-emerald-950",
-    borderClass: "border-l-4 border-l-emerald-600",
-    titleClass: "text-emerald-950",
-    badgeClass: "bg-emerald-100 text-emerald-900",
+    containerClass: "bg-emerald-950/40 border-emerald-500/30 text-emerald-100",
+    borderClass: "border-l-4 border-l-emerald-500",
+    titleClass: "text-emerald-300",
+    badgeClass: "bg-emerald-900/60 text-emerald-200",
     role: "note",
     icon: (
       <svg
-        className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"
+        className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"
         fill="none"
         viewBox="0 0 24 24"
         strokeWidth="2"
@@ -48,14 +48,14 @@ const calloutConfigs: Record<CalloutType, CalloutConfig> = {
   // Advertencia: Puntos importantes a tener en cuenta antes de actuar (#FFB300)
   warning: {
     defaultTitle: "Advertencia importante",
-    containerClass: "bg-amber-50 border-amber-500/40 text-amber-950",
+    containerClass: "bg-amber-950/40 border-amber-500/30 text-amber-100",
     borderClass: "border-l-4 border-l-amber-500",
-    titleClass: "text-amber-950",
-    badgeClass: "bg-amber-100 text-amber-950",
+    titleClass: "text-amber-300",
+    badgeClass: "bg-amber-900/60 text-amber-200",
     role: "region",
     icon: (
       <svg
-        className="w-5 h-5 text-amber-700 shrink-0 mt-0.5"
+        className="w-5 h-5 text-amber-400 shrink-0 mt-0.5"
         fill="none"
         viewBox="0 0 24 24"
         strokeWidth="2"
@@ -73,14 +73,14 @@ const calloutConfigs: Record<CalloutType, CalloutConfig> = {
   // Precaución / Peligro: Riesgos en registro, pérdida de datos o reinicio forzado (#D32F2F)
   danger: {
     defaultTitle: "Precaución: acción crítica",
-    containerClass: "bg-red-50 border-red-500/40 text-red-950",
-    borderClass: "border-l-4 border-l-red-600",
-    titleClass: "text-red-950",
-    badgeClass: "bg-red-100 text-red-950",
+    containerClass: "bg-red-950/40 border-red-500/30 text-red-100",
+    borderClass: "border-l-4 border-l-red-500",
+    titleClass: "text-red-300",
+    badgeClass: "bg-red-900/60 text-red-200",
     role: "alert",
     icon: (
       <svg
-        className="w-5 h-5 text-red-700 shrink-0 mt-0.5"
+        className="w-5 h-5 text-red-400 shrink-0 mt-0.5"
         fill="none"
         viewBox="0 0 24 24"
         strokeWidth="2"

@@ -20,17 +20,17 @@ export interface BadgeProps {
 
 const variantStyles: Record<BadgeVariant, string> = {
   // Teal oficial de marca
-  teal: "bg-quick-answer-bg text-brand-teal-dark border border-brand-teal-dark/20",
-  // Lime de acción / éxito (siempre texto oscuro)
-  lime: "bg-action-lime/25 text-brand-navy font-semibold border border-action-lime/40",
+  teal: "bg-emerald-950/80 text-emerald-300 border border-emerald-500/30",
+  // Lime de acción / éxito
+  lime: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold",
   // Navy corporativo de alta jerarquía
-  navy: "bg-brand-navy/10 text-brand-navy border border-brand-navy/15 font-semibold",
+  navy: "bg-slate-800 text-slate-200 border border-slate-700 font-semibold",
   // Neutro para metadatos o etiquetas secundarias
-  neutral: "bg-slate-100 text-brand-navy font-semibold border border-border-subtle",
+  neutral: "bg-slate-800/80 text-slate-300 font-semibold border border-slate-700",
   // Advertencia / Consejo (contraste accesible garantizado)
-  warning: "bg-amber-50 text-amber-900 border border-status-warning/40",
+  warning: "bg-amber-950/60 text-amber-300 border border-amber-500/30",
   // Precaución / Peligro
-  danger: "bg-red-50 text-red-800 border border-status-danger/30",
+  danger: "bg-red-950/60 text-red-300 border border-red-500/30",
 };
 
 const sizeStyles: Record<BadgeSize, string> = {

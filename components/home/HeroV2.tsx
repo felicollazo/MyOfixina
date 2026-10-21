@@ -134,31 +134,31 @@ export default function HeroV2() {
   }, []);
 
   return (
-    <section className="relative w-full pt-10 sm:pt-16 pb-14 sm:pb-20 bg-gradient-to-b from-white via-slate-50 to-white border-b border-slate-200/80 overflow-hidden">
+    <section className="relative w-full pt-8 sm:pt-14 pb-14 sm:pb-20 bg-transparent text-white overflow-hidden">
       {/* Fondo con sutil cuadrícula técnica */}
       <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#0F172A_1px,transparent_1px)] [background-size:24px_24px]"
+        className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:24px_24px]"
         aria-hidden="true"
       />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         {/* Badge de entrada */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs font-semibold mb-6 shadow-xs animate-fade-in">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-6 shadow-xs animate-fade-in">
           <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
           </span>
           <span>Optimización de PC sin falsas promesas</span>
         </div>
 
         {/* Titular Principal Centrado y Rotundo */}
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12] max-w-3xl">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] max-w-3xl">
           Haz que tu PC vaya mejor,{" "}
-          <span className="text-emerald-600 block sm:inline">sin gastar de más.</span>
+          <span className="text-emerald-400 block sm:inline">sin gastar de más.</span>
         </h1>
 
         {/* Descripción Breve Exacta */}
-        <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        <p className="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
           MyOfixina te ayuda a mejorar el rendimiento, solucionar problemas y sacar el máximo partido a tu ordenador, tanto si lo acabas de comprar como si tiene muchos años.
         </p>
 
@@ -166,16 +166,16 @@ export default function HeroV2() {
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
           <Link
             href="/pc-setup"
-            className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all duration-200 shadow-md hover:shadow-lg active:scale-98 gap-2.5 group"
+            className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all duration-200 shadow-lg shadow-emerald-950/60 hover:shadow-emerald-600/30 active:scale-98 gap-2.5 group"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 group-hover:scale-125 transition-transform" />
+            <span className="w-2 h-2 rounded-full bg-white group-hover:scale-125 transition-transform" />
             <span>Reconocer mi PC</span>
-            <IconArrowRight className="w-4 h-4 text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
+            <IconArrowRight className="w-4 h-4 text-emerald-100 group-hover:translate-x-0.5 transition-transform" />
           </Link>
 
           <Link
             href="/rendimiento/mejorar-pc-antiguo-sin-gastar-dinero"
-            className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold text-sm transition-all duration-200 hover:border-emerald-500 shadow-xs"
+            className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-semibold text-sm transition-all duration-200 hover:border-emerald-500/50 shadow-xs"
           >
             Guía para PC antiguo (4 pasos)
           </Link>

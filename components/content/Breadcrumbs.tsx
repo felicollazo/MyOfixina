@@ -75,7 +75,7 @@ export default function Breadcrumbs({
                 {!isLast && (
                   <span
                     aria-hidden="true"
-                    className="text-border-subtle select-none"
+                    className="text-slate-500 select-none"
                   >
                     /
                   </span>

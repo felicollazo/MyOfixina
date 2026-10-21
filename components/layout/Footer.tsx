@@ -37,12 +37,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#areas" className="hover:text-telemetry-emerald transition-colors">
+                <Link href="/rendimiento/mejorar-pc-antiguo-sin-gastar-dinero" className="hover:text-telemetry-emerald transition-colors">
                   Qué hacer si el ordenador va lento
                 </Link>
               </li>
               <li>
-                <Link href="/#areas" className="hover:text-telemetry-emerald transition-colors">
+                <Link href="/rendimiento/mejorar-pc-antiguo-sin-gastar-dinero" className="hover:text-telemetry-emerald transition-colors">
                   Ajustes recomendados de Windows
                 </Link>
               </li>
@@ -61,17 +61,17 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 font-body text-[13px] sm:text-sm text-[#A0AEC0]">
               <li>
-                <Link href="/#areas" className="hover:text-telemetry-emerald transition-colors">
+                <Link href="/#articulos" className="hover:text-telemetry-emerald transition-colors">
                   Cómo reducir tirones en juegos
                 </Link>
               </li>
               <li>
-                <Link href="/#hardware" className="hover:text-telemetry-emerald transition-colors">
+                <Link href="/#articulos" className="hover:text-telemetry-emerald transition-colors">
                   Temperatura y ruido de tarjeta gráfica
                 </Link>
               </li>
               <li>
-                <Link href="/#areas" className="hover:text-telemetry-emerald transition-colors">
+                <Link href="/#articulos" className="hover:text-telemetry-emerald transition-colors">
                   Solucionar problemas de sonido
                 </Link>
               </li>

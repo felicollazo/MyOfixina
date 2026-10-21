@@ -7,62 +7,62 @@
   --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Modern Clean Editorial Color Tokens (V2) */
-  --color-primary: #0F172A;
-  --color-primary-container: #1E293B;
+  /* Brand Color Tokens (V4 - MyOfixina Dark Tech) */
+  --color-primary: #10B981;
+  --color-primary-container: #059669;
   --color-on-primary: #FFFFFF;
-  --color-on-primary-container: #94A3B8;
+  --color-on-primary-container: #D1FAE5;
 
   --color-secondary: #059669;
-  --color-secondary-container: #D1FAE5;
+  --color-secondary-container: #064E3B;
   --color-on-secondary: #FFFFFF;
-  --color-on-secondary-container: #065F46;
+  --color-on-secondary-container: #A7F3D0;
 
-  --color-tertiary: #0F172A;
-  --color-tertiary-container: #1E293B;
+  --color-tertiary: #10B981;
+  --color-tertiary-container: #111827;
   --color-on-tertiary: #FFFFFF;
-  --color-on-tertiary-container: #10B981;
+  --color-on-tertiary-container: #34D399;
 
   --color-telemetry-emerald: #10B981;
   --color-telemetry-amber: #F59E0B;
   --color-telemetry-crimson: #EF4444;
 
-  --color-background: #FFFFFF;
-  --color-on-background: #0F172A;
+  --color-background: #0B1220;
+  --color-on-background: #F8FAFC;
 
-  --color-surface: #F8FAFC;
-  --color-on-surface: #0F172A;
-  --color-on-surface-variant: #475569;
-  --color-surface-variant: #E2E8F0;
-  --color-surface-canvas: #FFFFFF;
-  --color-surface-subtle: #F1F5F9;
-  --color-surface-dim: #E2E8F0;
-  --color-surface-bright: #FFFFFF;
-  --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #F8FAFC;
-  --color-surface-container: #F1F5F9;
-  --color-surface-container-high: #E2E8F0;
-  --color-surface-container-highest: #CBD5E1;
+  --color-surface: #111827;
+  --color-on-surface: #F8FAFC;
+  --color-on-surface-variant: #CBD5E1;
+  --color-surface-variant: #172033;
+  --color-surface-canvas: #111827;
+  --color-surface-subtle: #172033;
+  --color-surface-dim: #0B1220;
+  --color-surface-bright: #1E293B;
+  --color-surface-container-lowest: #070D18;
+  --color-surface-container-low: #0B1220;
+  --color-surface-container: #111827;
+  --color-surface-container-high: #172033;
+  --color-surface-container-highest: #1E293B;
 
-  --color-surface-tech-dark: #0F172A;
-  --color-surface-tech-terminal: #020617;
+  --color-surface-tech-dark: #0B1220;
+  --color-surface-tech-terminal: #070D18;
 
-  --color-outline: #64748B;
-  --color-outline-variant: #CBD5E1;
-  --color-border-hairline: #E2E8F0;
-  --color-border-tech: #1E293B;
+  --color-outline: #475569;
+  --color-outline-variant: #334155;
+  --color-border-hairline: #1E293B;
+  --color-border-tech: #334155;
 
   /* Brand compatibility tokens */
-  --color-brand-navy: #0F172A;
+  --color-brand-navy: #F8FAFC;
   --color-brand-teal-dark: #059669;
   --color-brand-teal-light: #10B981;
   --color-action-lime: #10B981;
   --color-action-lime-hover: #059669;
-  --color-text-secondary: #475569;
-  --color-canvas: #FFFFFF;
-  --color-surface-legacy: #FFFFFF;
-  --color-border-subtle: #E2E8F0;
-  --color-quick-answer-bg: #F0FDF4;
+  --color-text-secondary: #CBD5E1;
+  --color-canvas: #0B1220;
+  --color-surface-legacy: #111827;
+  --color-border-subtle: #1E293B;
+  --color-quick-answer-bg: #064E3B;
   --color-quick-answer-border: #10B981;
   --color-status-warning: #F59E0B;
   --color-status-danger: #EF4444;
@@ -81,7 +81,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html,
@@ -91,8 +91,8 @@ body {
 }
 
 body {
-  background-color: #FAFAFA;
-  color: #1E293B;
+  background-color: #0B1220;
+  color: #F8FAFC;
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.65;
@@ -101,21 +101,23 @@ body {
 }
 
 /* Headings con jerarquía clara y tipografía Inter */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #0F172A;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: inherit;
+  }
 }
 
-/* Clases editoriales de lectura técnica y artículos */
+/* Clases editoriales de lectura técnica y artículos en estética oscura */
 .editorial-h1 {
   font-family: var(--font-inter), sans-serif;
   font-size: clamp(1.75rem, 3.2vw + 0.5rem, 3rem);
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -0.025em;
-  color: #0F172A;
+  color: #F8FAFC;
   word-break: break-word;
 }
 
@@ -125,7 +127,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  color: #0F172A;
+  color: #F8FAFC;
 }
 
 .editorial-h3 {
@@ -134,7 +136,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.015em;
-  color: #0F172A;
+  color: #F8FAFC;
 }
 
 .editorial-lead {
@@ -142,7 +144,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: clamp(1.0625rem, 1vw + 0.2rem, 1.25rem);
   font-weight: 400;
   line-height: 1.65;
-  color: #334155;
+  color: #E2E8F0;
 }
 
 .editorial-body {
@@ -150,7 +152,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: clamp(1rem, 0.3vw + 0.95rem, 1.0625rem);
   font-weight: 400;
   line-height: 1.72;
-  color: #1E293B;
+  color: #CBD5E1;
   max-width: 72ch;
 }
 
@@ -158,7 +160,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   font-weight: 500;
-  color: #64748B;
+  color: #94A3B8;
 }
 
 /* Accessible focus outline */
@@ -208,6 +210,76 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 10px 24px -6px rgba(11, 32, 56, 0.08);
 }
 
+/* Ambient glow & PC cooling fan animations (MyOfixina V3) */
+@keyframes ambientGlow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate(20px, -15px) scale(1.08);
+    opacity: 0.20;
+  }
+}
+
+@keyframes pcFanSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Floating Tech Icons Keyframes (MyOfixina V4) */
+@keyframes floatGentle1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(3deg);
+  }
+}
+
+@keyframes floatGentle2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-22px) rotate(-4deg);
+  }
+}
+
+@keyframes floatGentle3 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+.anim-ambient-glow {
+  animation: ambientGlow 14s ease-in-out infinite;
+}
+
+.anim-pc-fan {
+  animation: pcFanSpin 2.2s linear infinite;
+  transform-origin: center center;
+}
+
+.anim-float-1 {
+  animation: floatGentle1 9s ease-in-out infinite;
+}
+
+.anim-float-2 {
+  animation: floatGentle2 13s ease-in-out infinite;
+}
+
+.anim-float-3 {
+  animation: floatGentle3 11s ease-in-out infinite;
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -221,6 +293,10 @@ h1, h2, h3, h4, h5, h6 {
   }
   .anim-shimmer:hover::after {
     animation: none !important;
+  }
+  .anim-float-1, .anim-float-2, .anim-float-3 {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

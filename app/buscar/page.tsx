@@ -81,19 +81,19 @@ export default async function BuscarPage({ searchParams }: BuscarPageProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link
               href="/buscar?q=Mejorar+PC+lento"
-              className="p-4 bg-surface rounded-xl border border-border-subtle hover:border-emerald-600 transition-all text-left group"
+              className="p-4 bg-surface rounded-xl border border-border-subtle hover:border-emerald-500 transition-all text-left group"
             >
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Rendimiento</span>
-              <p className="font-bold text-slate-900 group-hover:text-emerald-600 text-sm mt-1">Mejorar PC lento</p>
-              <p className="text-xs text-slate-600 mt-1">Aceleración de arranque y optimización sin programas milagro.</p>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">Rendimiento</span>
+              <p className="font-bold text-white group-hover:text-emerald-400 text-sm mt-1">Mejorar PC lento</p>
+              <p className="text-xs text-slate-400 mt-1">Aceleración de arranque y optimización sin programas milagro.</p>
             </Link>
             <Link
               href="/buscar?q=USB+pide+formatear"
-              className="p-4 bg-surface rounded-xl border border-border-subtle hover:border-brand-teal-dark transition-all text-left group"
+              className="p-4 bg-surface rounded-xl border border-border-subtle hover:border-emerald-500 transition-all text-left group"
             >
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-teal-dark">Unidades</span>
-              <p className="font-bold text-brand-navy group-hover:text-brand-teal-dark text-sm mt-1">El USB pide formatear</p>
-              <p className="text-xs text-brand-navy mt-1">Cómo recuperar el acceso sin perder los archivos.</p>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">Unidades</span>
+              <p className="font-bold text-white group-hover:text-emerald-400 text-sm mt-1">El USB pide formatear</p>
+              <p className="text-xs text-slate-400 mt-1">Cómo recuperar el acceso sin perder los archivos.</p>
             </Link>
           </div>
         </div>

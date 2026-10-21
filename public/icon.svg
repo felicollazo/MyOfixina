@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <!-- Fondo redondeado sutil para garantizar contraste tanto en pestañas claras como oscuras -->
+  <rect width="96" height="96" rx="22" fill="#0B1220"/>
+  <!-- Borde exterior sutil -->
+  <rect x="1" y="1" width="94" height="94" rx="21" stroke="#1E293B" stroke-width="2"/>
+  
+  <g transform="translate(-32, -18)">
+    <!-- Anillo del botón de encendido oficial de MyOfixina -->
+    <path
+      d="M100.557 39.5882C106.889 43.8777 111.646 50.0135 114.134 57.1037C116.623 64.194 116.715 71.869 114.395 79.013C112.076 86.157 107.468 92.398 101.239 96.828C95.01 101.258 87.487 103.647 79.762 103.647C72.037 103.647 64.513 101.258 58.285 96.828C52.056 92.398 47.447 86.157 45.128 79.013C42.809 71.869 42.9 64.194 45.389 57.1037C47.878 50.0135 52.634 43.8777 58.967 39.5882"
+      stroke="#10B981"
+      stroke-width="12"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Trazo vertical con degradado esmeralda / teal brillante -->
+    <path
+      d="M80 27V52"
+      stroke="url(#paint0_linear_favicon)"
+      stroke-width="12"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <defs>
+    <linearGradient id="paint0_linear_favicon" x1="80" y1="27" x2="80" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 interface LogoProps {
   className?: string;
-  variant?: "default" | "inverted";
+  variant?: "default" | "inverted" | "on-green";
 }
 
 /**
@@ -14,13 +14,14 @@ export default function Logo({
   className = "",
   variant = "default",
 }: LogoProps) {
-  const isDark = variant === "inverted";
+  const isDark = variant === "inverted" || variant === "on-green";
+  const isOnGreen = variant === "on-green";
   const textColor = isDark ? "text-white" : "text-[#0B2038]";
 
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-telemetry-emerald rounded py-1 transition-all ${className}`}
+      className={`inline-flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded py-1 transition-all ${className}`}
       aria-label="MyOfixina — Inicio"
     >
       <div className={`relative flex items-center h-8 transition-transform duration-300 group-hover:scale-[1.02] ${textColor}`}>
@@ -47,7 +48,7 @@ export default function Logo({
           {/* Trazo vertical del botón de encendido con degradado de telemetría */}
           <path
             d="M232 53V77.2647"
-            stroke={`url(#paint0_linear_logo_${isDark ? "inv" : "def"})`}
+            stroke={`url(#paint0_linear_logo_${isOnGreen ? "ongreen" : isDark ? "inv" : "def"})`}
             strokeWidth="13"
             strokeLinecap="round"
           />
@@ -58,15 +59,24 @@ export default function Logo({
           />
           <defs>
             <linearGradient
-              id={`paint0_linear_logo_${isDark ? "inv" : "def"}`}
+              id={`paint0_linear_logo_${isOnGreen ? "ongreen" : isDark ? "inv" : "def"}`}
               x1="232.5"
               y1="53"
               x2="232.5"
               y2="77.2647"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0.336538" stopColor="#209477" />
-              <stop offset="0.730769" stopColor="#00B487" />
+              {isOnGreen ? (
+                <>
+                  <stop offset="0%" stopColor="#D1FAE5" />
+                  <stop offset="100%" stopColor="#FFFFFF" />
+                </>
+              ) : (
+                <>
+                  <stop offset="0.336538" stopColor="#209477" />
+                  <stop offset="0.730769" stopColor="#00B487" />
+                </>
+              )}
             </linearGradient>
           </defs>
         </svg>

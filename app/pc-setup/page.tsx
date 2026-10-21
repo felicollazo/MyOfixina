@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function PcSetupPage() {
   return (
-    <div className="w-full min-h-screen bg-white">
+    <div className="w-full min-h-screen bg-[#070A0F]">
       <PcRecognitionWizard />
     </div>
   );

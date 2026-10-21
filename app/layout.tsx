@@ -20,13 +20,20 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B2038",
+  themeColor: "#059669",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://myofixina.com"),
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/icon.svg",
+  },
   title: {
     default: "MyOfixina — Soluciones Prácticas y Claras para tu PC",
     template: "%s | MyOfixina",
@@ -83,7 +90,7 @@ export default function RootLayout({
       lang="es"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-background text-on-surface font-sans selection:bg-secondary-container selection:text-on-secondary-container">
+      <body className="min-h-full flex flex-col bg-[#0B1220] text-[#F8FAFC] font-sans selection:bg-emerald-500 selection:text-white">
         <SkipLink />
         <Header />
         <main id="main-content" className="flex-1 w-full">

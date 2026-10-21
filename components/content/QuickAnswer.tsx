@@ -66,21 +66,21 @@ export default function QuickAnswer({
       {/* Contenido estructurado: Qué está pasando + Qué hacer ahora */}
       <div className="space-y-4 text-base sm:text-lg leading-[1.7]">
         <div className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3">
-          <span className="font-heading font-bold text-xs uppercase tracking-wider text-brand-navy bg-brand-navy/10 px-2.5 py-1 rounded shrink-0 self-start sm:mt-0.5">
+          <span className="font-heading font-bold text-xs uppercase tracking-wider text-emerald-300 bg-emerald-950/80 border border-emerald-500/30 px-2.5 py-1 rounded shrink-0 self-start sm:mt-0.5">
             Qué está pasando
           </span>
-          <div className="text-on-surface font-normal flex-1">{whatHappens}</div>
+          <div className="text-slate-100 font-normal flex-1">{whatHappens}</div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3 pt-3 border-t border-brand-teal-dark/20">
-          <span className="font-heading font-bold text-xs uppercase tracking-wider text-white bg-secondary px-2.5 py-1 rounded shrink-0 self-start sm:mt-0.5 shadow-2xs">
+        <div className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3 pt-3 border-t border-emerald-500/30">
+          <span className="font-heading font-bold text-xs uppercase tracking-wider text-white bg-emerald-600 px-2.5 py-1 rounded shrink-0 self-start sm:mt-0.5 shadow-2xs">
             Qué hacer ahora
           </span>
-          <div className="text-primary font-medium flex-1">{whatToDo}</div>
+          <div className="text-emerald-200 font-medium flex-1">{whatToDo}</div>
         </div>
 
         {children && (
-          <div className="pt-3 border-t border-brand-teal-dark/20 text-sm sm:text-base text-on-surface-variant font-medium leading-relaxed">
+          <div className="pt-3 border-t border-emerald-500/30 text-sm sm:text-base text-slate-300 font-medium leading-relaxed">
             {children}
           </div>
         )}
