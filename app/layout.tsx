@@ -35,22 +35,22 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://myofixina.com"),
   title: {
-    default: "MyOfixina — Taller Digital de Optimización de PC y Hardware",
+    default: "MyOfixina — Soluciones Prácticas y Claras para tu PC",
     template: "%s | MyOfixina",
   },
   description:
-    "Guías quirúrgicas de hardware, estabilidad de frametimes, diagnóstico de cuellos de botella y afinado de Windows basadas en telemetría real y pruebas de laboratorio.",
+    "Guías paso a paso y explicaciones claras para que tu ordenador funcione mejor: resolver errores de Windows, mejorar juegos, controlar temperaturas y mantener tu equipo sin programas milagro.",
   applicationName: "MyOfixina",
   authors: [{ name: "MyOfixina" }],
   generator: "Next.js",
   keywords: [
-    "optimizar pc",
-    "undervolting gpu",
+    "mejorar rendimiento pc",
+    "pc antiguo lento",
+    "solucionar errores windows",
     "curvas de ventilador",
-    "reducir latencia dpc",
-    "mejorar frametimes",
-    "hardware pc",
-    "diagnostico rendimiento windows",
+    "temperatura procesador",
+    "optimizar juegos pc",
+    "mantenimiento ordenador",
   ],
   creator: "MyOfixina",
   publisher: "MyOfixina",
@@ -64,15 +64,15 @@ export const metadata: Metadata = {
     locale: "es_ES",
     url: "https://myofixina.com",
     siteName: "MyOfixina",
-    title: "MyOfixina — Taller Digital de Optimización de PC y Hardware",
+    title: "MyOfixina — Soluciones Prácticas y Claras para tu PC",
     description:
-      "Guías técnicas sin bloatware: optimización de GPU, CPU, latencias y sistemas operativos con telemetría verificada.",
+      "Guías técnicas claras y seguras: optimización de PC, resolución de problemas en Windows, ajustes de juegos y mantenimiento sin aplicaciones engañosas.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MyOfixina — Taller Digital de Optimización de PC y Hardware",
+    title: "MyOfixina — Soluciones Prácticas y Claras para tu PC",
     description:
-      "Guías técnicas y diagnóstico de hardware sin software milagroso ni bloatware.",
+      "Guías técnicas paso a paso para resolver problemas y mejorar tu ordenador de forma segura.",
   },
   robots: {
     index: true,

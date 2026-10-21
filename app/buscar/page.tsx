@@ -54,8 +54,8 @@ export default async function BuscarPage({ searchParams }: BuscarPageProps) {
           <h2 className="font-heading font-bold text-lg text-brand-navy mb-2">
             Índice de artículos en preparación
           </h2>
-          <p className="text-sm text-brand-navy leading-relaxed mb-6">
-            Actualmente nos encontramos en la fase de validación de laboratorio de las primeras guías de almacenamiento. El motor de búsqueda local se activará con el primer lote editorial auditado.
+          <p className="text-sm sm:text-base text-brand-navy leading-relaxed mb-6">
+            Estamos ampliando continuamente nuestro catálogo de guías prácticas y soluciones paso a paso. Mientras tanto, puedes explorar las secciones temáticas de rendimiento o almacenamiento para encontrar las respuestas prioritarias.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link

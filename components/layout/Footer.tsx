@@ -27,10 +27,10 @@ export default function Footer() {
 
           {/* Columna 1: Soluciones cotidianas */}
           <div>
-            <h3 className="font-headline text-[13px] text-white font-bold uppercase tracking-wider mb-4">
+            <h3 className="font-headline text-sm text-white font-bold uppercase tracking-wider mb-4">
               Mejora tu PC
             </h3>
-            <ul className="space-y-2.5 font-body text-xs text-[#A0AEC0]">
+            <ul className="space-y-2.5 font-body text-[13px] sm:text-sm text-[#A0AEC0]">
               <li>
                 <Link href="/rendimiento/mejorar-pc-antiguo-sin-gastar-dinero" className="hover:text-telemetry-emerald transition-colors">
                   Cómo mejorar un PC antiguo
@@ -56,10 +56,10 @@ export default function Footer() {
 
           {/* Columna 2: Juegos y Equipo */}
           <div>
-            <h3 className="font-headline text-[13px] text-white font-bold uppercase tracking-wider mb-4">
+            <h3 className="font-headline text-sm text-white font-bold uppercase tracking-wider mb-4">
               Juegos y Equipo
             </h3>
-            <ul className="space-y-2.5 font-body text-xs text-[#A0AEC0]">
+            <ul className="space-y-2.5 font-body text-[13px] sm:text-sm text-[#A0AEC0]">
               <li>
                 <Link href="/#areas" className="hover:text-telemetry-emerald transition-colors">
                   Cómo reducir tirones en juegos
@@ -85,10 +85,10 @@ export default function Footer() {
 
           {/* Columna 3: Información y Legal */}
           <div>
-            <h3 className="font-headline text-[13px] text-white font-bold uppercase tracking-wider mb-4">
+            <h3 className="font-headline text-sm text-white font-bold uppercase tracking-wider mb-4">
               Información
             </h3>
-            <ul className="space-y-2.5 font-body text-xs text-[#A0AEC0]">
+            <ul className="space-y-2.5 font-body text-[13px] sm:text-sm text-[#A0AEC0]">
               <li>
                 <Link href="/sobre-nosotros" className="hover:text-telemetry-emerald transition-colors">
                   Sobre MyOfixina

@@ -85,14 +85,14 @@ export default function AlmacenamientoPage() {
         </p>
       </div>
 
-      {/* Aviso honesto de estado de laboratorio */}
+      {/* Compromiso editorial y de seguridad */}
       <Callout
         type="tip"
-        title="Compromiso de validación MyOfixina"
+        title="Compromiso de seguridad y claridad MyOfixina"
         className="mb-10"
       >
         <p>
-          En MyOfixina no publicamos recopilaciones teóricas ni artículos masivos autogenerados. Nuestro compromiso es validar físicamente cada procedimiento en laboratorio con unidades y memorias reales antes de su publicación definitiva. Las guías en estado de borrador se encuentran actualmente en dicho proceso de validación técnica.
+          En MyOfixina redactamos guías prácticas basadas en herramientas nativas del sistema y procedimientos seguros. Priorizamos siempre la preservación de tus archivos y te explicamos cada paso antes de realizar cualquier cambio en tus unidades de almacenamiento.
         </p>
       </Callout>
 

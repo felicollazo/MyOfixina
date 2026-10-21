@@ -48,7 +48,7 @@ export default function Breadcrumbs({
 
       <nav
         aria-label="Migas de pan"
-        className={`flex items-center text-xs text-brand-navy my-4 ${className}`.trim()}
+        className={`flex items-center text-xs sm:text-sm text-on-surface-variant my-4 ${className}`.trim()}
       >
         <ol className="flex items-center flex-wrap gap-1.5 list-none m-0 p-0">
           {allItems.map((item, index) => {
@@ -59,14 +59,14 @@ export default function Breadcrumbs({
                 {isLast || !item.href ? (
                   <span
                     aria-current="page"
-                    className="font-bold text-brand-navy truncate max-w-[220px] sm:max-w-md"
+                    className="font-bold text-primary truncate max-w-[220px] sm:max-w-md"
                   >
                     {item.label}
                   </span>
                 ) : (
                   <Link
                     href={item.href}
-                    className="font-medium text-brand-navy hover:text-brand-teal-dark hover:underline transition-colors"
+                    className="font-medium text-on-surface-variant hover:text-primary hover:underline transition-colors"
                   >
                     {item.label}
                   </Link>

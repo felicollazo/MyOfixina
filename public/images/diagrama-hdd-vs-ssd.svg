@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="100%" height="100%" fill="none" role="img" aria-labelledby="title-storage desc-storage">
+  <title id="title-storage">Comparativa Técnica: Disco Mecánico HDD vs Disco Sólido SSD</title>
+  <desc id="desc-storage">Infografía explicativa que compara la física de un disco magnético tradicional con un disco de estado sólido SSD, aclarando por qué Windows satura los discos mecánicos sin que ningún truco de software pueda evitarlo.</desc>
+  <defs>
+    <linearGradient id="bgGradStorage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1522" />
+      <stop offset="100%" stop-color="#060D15" />
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="330" rx="12" fill="url(#bgGradStorage)" stroke="#1E2E40" stroke-width="1.5" />
+
+  <!-- Cabecera -->
+  <g transform="translate(32, 24)">
+    <text x="0" y="14" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#F59E0B" letter-spacing="0.1em">ALMACENAMIENTO // LÍMITE DE HARDWARE</text>
+    <text x="0" y="38" font-family="'Space Grotesk', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">¿Por qué un disco mecánico provoca el «100% de uso» en Windows?</text>
+  </g>
+
+  <!-- 2 Columnas de Comparativa -->
+  <!-- Columna 1: HDD Mecánico -->
+  <g transform="translate(32, 75)">
+    <rect width="395" height="225" rx="8" fill="#0F1D2D" stroke="#1E2E40" stroke-width="1" />
+    <path d="M0 0 L395 0" stroke="#F59E0B" stroke-width="3" />
+    
+    <g transform="translate(20, 20)">
+      <text x="0" y="17" font-family="'Space Grotesk', sans-serif" font-size="16" font-weight="700" fill="#F59E0B">DISCO MECÁNICO (HDD)</text>
+      <text x="0" y="38" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">Platos magnéticos giratorios y aguja física:</text>
+
+      <g transform="translate(0, 52)">
+        <rect width="355" height="32" rx="4" fill="#0B1522" />
+        <text x="12" y="21" font-family="'Manrope', sans-serif" font-size="12" fill="#E2E8F0">Tiempo de búsqueda (seek):</text>
+        <text x="210" y="21" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#EF4444">10 - 18 ms (Mecánico)</text>
+      </g>
+
+      <g transform="translate(0, 92)">
+        <rect width="355" height="32" rx="4" fill="#0B1522" />
+        <text x="12" y="21" font-family="'Manrope', sans-serif" font-size="12" fill="#E2E8F0">Lectura aleatoria (pequeños):</text>
+        <text x="210" y="21" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#EF4444">~0.5 - 2 MB/s</text>
+      </g>
+
+      <g transform="translate(0, 136)">
+        <text x="0" y="16" font-family="'Manrope', sans-serif" font-size="11" fill="#A0AEC0">Windows atiende cientos de procesos a la vez saturando la aguja.</text>
+        <text x="0" y="32" font-family="'Manrope', sans-serif" font-size="11" font-weight="600" fill="#F59E0B">Ningún ajuste de software acelera el giro físico de los platos.</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Columna 2: SSD Sólido -->
+  <g transform="translate(453, 75)">
+    <rect width="395" height="225" rx="8" fill="#0F1D2D" stroke="#00B487" stroke-width="1.5" />
+    <path d="M0 0 L395 0" stroke="#00B487" stroke-width="3" />
+    
+    <g transform="translate(20, 20)">
+      <text x="0" y="17" font-family="'Space Grotesk', sans-serif" font-size="16" font-weight="700" fill="#00B487">DISCO SÓLIDO (SSD SATA / NVMe)</text>
+      <text x="0" y="38" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">Memoria flash electrónica sin piezas móviles:</text>
+
+      <g transform="translate(0, 52)">
+        <rect width="355" height="32" rx="4" fill="#0B1522" />
+        <text x="12" y="21" font-family="'Manrope', sans-serif" font-size="12" fill="#E2E8F0">Tiempo de respuesta:</text>
+        <text x="210" y="21" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#00B487">&lt; 0.1 ms (Electrónico)</text>
+      </g>
+
+      <g transform="translate(0, 92)">
+        <rect width="355" height="32" rx="4" fill="#0B1522" />
+        <text x="12" y="21" font-family="'Manrope', sans-serif" font-size="12" fill="#E2E8F0">Lectura aleatoria (pequeños):</text>
+        <text x="210" y="21" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#00B487">40 - 150+ MB/s</text>
+      </g>
+
+      <g transform="translate(0, 136)">
+        <text x="0" y="16" font-family="'Manrope', sans-serif" font-size="11" fill="#A0AEC0">Reduce drásticamente las pausas y colas de espera del sistema.</text>
+        <text x="0" y="32" font-family="'Manrope', sans-serif" font-size="11" font-weight="600" fill="#00B487">Es la única mejora física que transforma la agilidad del equipo.</text>
+      </g>
+    </g>
+  </g>
+</svg>

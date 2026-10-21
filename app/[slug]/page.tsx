@@ -18,7 +18,9 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const slugs = getAllSolutionSlugs();
+  const slugs = getAllSolutionSlugs().filter(
+    (slug) => slug !== "quitar-proteccion-escritura-usb"
+  );
   return slugs.map((slug) => ({ slug }));
 }
 
@@ -83,7 +85,7 @@ export default async function SolutionPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* 1. Migas de pan semánticas */}
         <Breadcrumbs
           items={[
@@ -94,8 +96,8 @@ export default async function SolutionPage({ params }: PageProps) {
           ]}
         />
 
-        {/* 2. Cabecera y Metadatos de Laboratorio */}
-        <header className="mt-4 mb-8">
+        {/* 2. Cabecera y Metadatos */}
+        <header className="mt-6 mb-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <Badge variant="teal">{solution.categoryLabel}</Badge>
             {solution.isDraft && (
@@ -103,31 +105,31 @@ export default async function SolutionPage({ params }: PageProps) {
             )}
           </div>
 
-          <h1 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-[2.25rem] text-brand-navy tracking-tight leading-tight sm:leading-tight mb-4">
+          <h1 className="editorial-h1 mb-4">
             {solution.title}
           </h1>
 
           {/* Ficha técnica de validación */}
-          <div className="flex flex-wrap items-center gap-y-2.5 gap-x-4 text-xs sm:text-sm py-3 px-4 sm:px-5 bg-surface rounded-xl border border-border-subtle shadow-2xs">
+          <div className="flex flex-wrap items-center gap-y-2.5 gap-x-5 text-xs sm:text-sm py-3 px-4 sm:px-5 bg-surface-container-low rounded-xl border border-border-hairline font-medium text-on-surface">
             <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-brand-navy">Dificultad:</span>
-              <span className="text-brand-navy font-medium">{solution.difficulty}</span>
+              <span className="text-on-surface-variant font-semibold">Dificultad:</span>
+              <span className="text-primary font-bold">{solution.difficulty}</span>
             </div>
-            <span className="text-border-subtle select-none">•</span>
+            <span className="text-outline-variant select-none">•</span>
             <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-brand-navy">Tiempo estimado:</span>
-              <span className="text-brand-navy font-medium">{solution.estimatedTime}</span>
+              <span className="text-on-surface-variant font-semibold">Tiempo estimado:</span>
+              <span className="text-primary font-bold">{solution.estimatedTime}</span>
             </div>
-            <span className="text-border-subtle select-none">•</span>
+            <span className="text-outline-variant select-none">•</span>
             <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-brand-navy">Entorno objetivo:</span>
-              <span className="text-brand-teal-dark font-medium">{solution.testedOn}</span>
+              <span className="text-on-surface-variant font-semibold">Entorno objetivo:</span>
+              <span className="text-secondary font-bold">{solution.testedOn}</span>
             </div>
           </div>
         </header>
 
         {/* 3. Contexto breve (PROBLEMA) */}
-        <div className="text-base sm:text-lg text-brand-navy leading-[1.7] mb-8">
+        <div className="editorial-lead mb-8">
           <p>{solution.briefContext}</p>
         </div>
 
@@ -156,19 +158,19 @@ export default async function SolutionPage({ params }: PageProps) {
 
         {/* 6. Pasos técnicos estructurados (PASOS) */}
         <section className="mt-10 mb-12" aria-labelledby="pasos-heading">
-          <div className="border-b border-border-subtle pb-3 mb-6">
+          <div className="border-b border-border-hairline pb-3 mb-6">
             <h2
               id="pasos-heading"
-              className="font-heading text-xl sm:text-2xl font-bold text-brand-navy tracking-tight"
+              className="editorial-h2"
             >
               Procedimiento paso a paso
             </h2>
-            <p className="text-xs sm:text-sm text-brand-navy mt-1">
-              Sigue las instrucciones en el orden indicado para minimizar cualquier riesgo de pérdida o alteración de datos.
+            <p className="editorial-meta text-sm mt-1">
+              Sigue las instrucciones en el orden indicado para minimizar cualquier riesgo de alteración o pérdida de datos.
             </p>
           </div>
 
-          <div className="bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-xs">
+          <div className="bg-surface-canvas rounded-2xl border border-border-hairline p-6 sm:p-8 shadow-xs">
             {solution.steps.map((step, idx) => (
               <StepItem
                 key={step.stepNumber}
@@ -200,9 +202,9 @@ export default async function SolutionPage({ params }: PageProps) {
                   ) : undefined
                 }
               >
-                <ul className="space-y-2.5 text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] list-disc list-inside">
+                <ul className="space-y-3 text-base sm:text-lg text-on-surface leading-[1.72] list-disc list-inside">
                   {step.instructions.map((inst, i) => (
-                    <li key={i} className="leading-[1.7]">
+                    <li key={i} className="leading-[1.72]">
                       {inst}
                     </li>
                   ))}
@@ -246,32 +248,32 @@ export default async function SolutionPage({ params }: PageProps) {
           return (
             <>
               <section
-                className="mb-8 bg-surface border border-brand-teal-dark/30 rounded-2xl p-6 sm:p-8 shadow-xs"
+                className="mb-8 bg-surface-container-low border border-border-hairline rounded-2xl p-6 sm:p-8 shadow-xs"
                 aria-labelledby="verificacion-heading"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <span
-                    className="w-7 h-7 rounded-full bg-brand-teal-dark text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-2xs"
+                    className="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-2xs"
                     aria-hidden="true"
                   >
                     ✓
                   </span>
                   <h2
                     id="verificacion-heading"
-                    className="font-heading font-bold text-lg sm:text-xl text-brand-navy tracking-tight"
+                    className="font-heading font-bold text-xl sm:text-2xl text-primary tracking-tight"
                   >
                     {solution.finalVerification.title}
                   </h2>
                 </div>
-                <p className="text-[15px] sm:text-base text-brand-navy leading-[1.65] mb-5">
+                <p className="text-base sm:text-lg text-on-surface leading-[1.7] mb-5">
                   {solution.finalVerification.description}
                 </p>
                 {verificationItems.length > 0 && (
-                  <ul className="space-y-3 text-[15px] sm:text-base text-brand-navy">
+                  <ul className="space-y-3 text-base sm:text-lg text-on-surface">
                     {verificationItems.map((item, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <span className="text-brand-teal-dark font-bold text-base mt-0.5 shrink-0" aria-hidden="true">✓</span>
-                        <span className="leading-relaxed">{item}</span>
+                        <span className="text-secondary font-bold text-base mt-0.5 shrink-0" aria-hidden="true">✓</span>
+                        <span className="leading-[1.7]">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -286,19 +288,19 @@ export default async function SolutionPage({ params }: PageProps) {
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <span
-                      className="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-2xs"
+                      className="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-2xs"
                       aria-hidden="true"
                     >
                       !
                     </span>
                     <h2
                       id="si-no-funciona-heading"
-                      className="font-heading font-bold text-lg sm:text-xl text-brand-navy tracking-tight"
+                      className="font-heading font-bold text-xl sm:text-2xl text-amber-950 tracking-tight"
                     >
                       ¿Sigue sin funcionar? Diagnóstico de fallos persistentes
                     </h2>
                   </div>
-                  <div className="space-y-3 text-[15px] sm:text-base text-brand-navy leading-[1.7]">
+                  <div className="space-y-3 text-base sm:text-lg text-amber-950 leading-[1.7]">
                     {persistentItems.map((item, i) => (
                       <p key={i} className="leading-relaxed">
                         {item}

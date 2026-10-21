@@ -14,7 +14,7 @@ function NavLink({ href, children }: NavLinkProps) {
   return (
     <Link
       href={href}
-      className="relative px-3 py-1.5 font-headline text-[13px] font-semibold text-on-surface-variant hover:text-primary transition-all duration-200 rounded-lg hover:bg-surface-subtle active:scale-95"
+      className="relative px-3.5 py-2 font-headline text-[14px] sm:text-[15px] font-semibold text-on-surface hover:text-primary transition-all duration-200 rounded-lg hover:bg-surface-subtle active:scale-95"
     >
       {children}
     </Link>
@@ -36,7 +36,7 @@ export default function Header() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-telemetry-emerald opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-telemetry-emerald"></span>
             </span>
-            <span className="font-mono text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">
+            <span className="font-mono text-xs text-on-surface-variant uppercase tracking-wider font-semibold">
               Guías prácticas para PC
             </span>
           </div>
@@ -46,14 +46,14 @@ export default function Header() {
         <div className="flex-1 max-w-md hidden lg:block">
           <Link
             href="/buscar"
-            className="group relative flex items-center w-full px-3 py-1.5 rounded bg-surface-subtle hover:bg-surface-canvas border border-transparent hover:border-border-hairline text-on-surface-variant transition-all shadow-inner"
+            className="group relative flex items-center w-full px-3 py-2 rounded bg-surface-subtle hover:bg-surface-canvas border border-border-hairline/60 text-on-surface-variant transition-all shadow-inner"
             aria-label="Buscar guías y soluciones en MyOfixina"
           >
             <IconSearch className="w-4 h-4 mr-2.5 text-on-surface-variant group-hover:text-secondary transition-colors" />
-            <span className="font-body text-xs text-on-surface-variant/80 group-hover:text-on-surface flex-1">
+            <span className="font-body text-sm text-on-surface-variant/90 group-hover:text-on-surface flex-1">
               Buscar qué le pasa a tu PC...
             </span>
-            <span className="font-mono text-[11px] text-on-surface-variant px-1.5 py-0.5 rounded bg-surface-variant/60 group-hover:bg-secondary group-hover:text-on-secondary transition-colors select-none">
+            <span className="font-mono text-xs text-on-surface-variant px-1.5 py-0.5 rounded bg-surface-variant/60 group-hover:bg-secondary group-hover:text-on-secondary transition-colors select-none font-semibold">
               /
             </span>
           </Link>
@@ -67,6 +67,7 @@ export default function Header() {
           <NavLink href="/#areas">¿Qué mejorar?</NavLink>
           <NavLink href="/#guias">Guías</NavLink>
           <NavLink href="/rendimiento/mejorar-pc-antiguo-sin-gastar-dinero">PC antiguo</NavLink>
+          <NavLink href="/pc-setup">PC Setup</NavLink>
           <NavLink href="/sobre-nosotros">Sobre nosotros</NavLink>
         </nav>
 

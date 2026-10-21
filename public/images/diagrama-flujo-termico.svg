@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="100%" height="100%" fill="none" role="img" aria-labelledby="title-thermal desc-thermal">
+  <title id="title-thermal">Mecanismo de Estrangulamiento Térmico y Polvo</title>
+  <desc id="desc-thermal">Esquema explicativo de cómo el polvo acumulado en disipadores provoca que el procesador reduzca su velocidad automáticamente para protegerse del calor excesivo.</desc>
+  <defs>
+    <linearGradient id="bgGradThermal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1522" />
+      <stop offset="100%" stop-color="#060D15" />
+    </linearGradient>
+    <linearGradient id="heatGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="320" rx="12" fill="url(#bgGradThermal)" stroke="#1E2E40" stroke-width="1.5" />
+
+  <!-- Cabecera -->
+  <g transform="translate(32, 24)">
+    <text x="0" y="14" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#EF4444" letter-spacing="0.1em">MANTENIMIENTO FÍSICO // TEMPERATURAS</text>
+    <text x="0" y="38" font-family="'Space Grotesk', sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">¿Por qué el polvo hace que tu ordenador vaya lento?</text>
+  </g>
+
+  <!-- 3 Fases explicativas del problema térmico -->
+  <!-- Fase 1: Bloqueo de aire -->
+  <g transform="translate(32, 85)">
+    <rect width="250" height="205" rx="8" fill="#0F1D2D" stroke="#1E2E40" stroke-width="1" />
+    <text x="16" y="28" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#00B487">FASE 1: ACUMULACIÓN</text>
+    <text x="16" y="50" font-family="'Space Grotesk', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">El polvo actúa de tapón</text>
+    
+    <path d="M16 64 L234 64" stroke="#1E2E40" stroke-width="1" />
+
+    <text x="16" y="86" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">Con los años, el polvo forma una</text>
+    <text x="16" y="104" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">capa aislante entre las aletas de</text>
+    <text x="16" y="122" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">aluminio del disipador.</text>
+
+    <rect x="16" y="140" width="218" height="48" rx="6" fill="#0B1522" />
+    <text x="24" y="160" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#00B487">EFECTO FÍSICO:</text>
+    <text x="24" y="174" font-family="'Manrope', sans-serif" font-size="11" fill="#FFFFFF">El aire fresco no toca el metal.</text>
+  </g>
+
+  <!-- Flecha 1 -> 2 -->
+  <g transform="translate(296, 175)">
+    <path d="M0 0 L20 0 M14 -5 L20 0 L14 5" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Fase 2: Alza de temperatura -->
+  <g transform="translate(326, 85)">
+    <rect width="250" height="205" rx="8" fill="#0F1D2D" stroke="#1E2E40" stroke-width="1" />
+    <text x="16" y="28" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#F59E0B">FASE 2: CALOR RETENIDO</text>
+    <text x="16" y="50" font-family="'Space Grotesk', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Subida a 85 °C - 95 °C</text>
+    
+    <path d="M16 64 L234 64" stroke="#1E2E40" stroke-width="1" />
+
+    <text x="16" y="86" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">El calor no puede disiparse al</text>
+    <text x="16" y="104" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">exterior. El ventilador gira a</text>
+    <text x="16" y="122" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">máxima velocidad con más ruido.</text>
+
+    <rect x="16" y="140" width="218" height="48" rx="6" fill="#0B1522" />
+    <text x="24" y="160" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#F59E0B">SÍNTOMA VISIBLE:</text>
+    <text x="24" y="174" font-family="'Manrope', sans-serif" font-size="11" fill="#FFFFFF">Ventiladores siempre al 100%.</text>
+  </g>
+
+  <!-- Flecha 2 -> 3 -->
+  <g transform="translate(590, 175)">
+    <path d="M0 0 L20 0 M14 -5 L20 0 L14 5" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Fase 3: Thermal Throttling -->
+  <g transform="translate(620, 85)">
+    <rect width="228" height="205" rx="8" fill="#0F1D2D" stroke="#EF4444" stroke-width="1.5" />
+    <text x="16" y="28" font-family="'Space Grotesk', sans-serif" font-size="12" font-weight="700" fill="#EF4444">FASE 3: PROTECCIÓN</text>
+    <text x="16" y="50" font-family="'Space Grotesk', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Thermal Throttling</text>
+    
+    <path d="M16 64 L212 64" stroke="#1E2E40" stroke-width="1" />
+
+    <text x="16" y="86" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">Para no quemarse, el chip baja</text>
+    <text x="16" y="104" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">automáticamente su frecuencia</text>
+    <text x="16" y="122" font-family="'Manrope', sans-serif" font-size="12" font-weight="400" fill="#A0AEC0">(ej. de 3.2 GHz a 1.2 GHz).</text>
+
+    <rect x="16" y="140" width="196" height="48" rx="6" fill="#0B1522" />
+    <text x="24" y="160" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#EF4444">CONSECUENCIA:</text>
+    <text x="24" y="174" font-family="'Manrope', sans-serif" font-size="11" fill="#FFFFFF">El PC funciona a cámara lenta.</text>
+  </g>
+</svg>

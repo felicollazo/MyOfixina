@@ -34,8 +34,8 @@ const variantStyles: Record<BadgeVariant, string> = {
 };
 
 const sizeStyles: Record<BadgeSize, string> = {
-  sm: "px-2 py-0.5 text-[11px] font-medium leading-normal",
-  md: "px-2.5 py-1 text-xs font-medium leading-normal",
+  sm: "px-2.5 py-1 text-xs font-semibold leading-normal tracking-wide",
+  md: "px-3 py-1.5 text-xs sm:text-[13px] font-bold leading-normal tracking-wide",
 };
 
 /**

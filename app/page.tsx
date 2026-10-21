@@ -47,11 +47,19 @@ export default function Home() {
               {/* Botones de acción */}
               <div className="flex flex-wrap items-center gap-3 pt-2 w-full sm:w-auto">
                 <Link
-                  href="#guias"
-                  className="anim-shimmer inline-flex items-center justify-center px-5 py-3 rounded-lg bg-primary hover:bg-secondary text-white font-headline text-sm font-bold transition-all duration-200 active:scale-95 shadow-sm gap-2"
+                  href="/pc-setup"
+                  className="anim-shimmer inline-flex items-center justify-center px-5 py-3 rounded-lg bg-primary hover:bg-[#132F4C] text-white font-headline text-sm font-bold transition-all duration-200 active:scale-95 shadow-sm gap-2"
                 >
-                  <span>Ver guías prácticas</span>
-                  <IconArrowRight className="w-4 h-4" />
+                  <span className="w-2 h-2 rounded-full bg-telemetry-emerald" />
+                  <span>Diagnóstico PC Setup</span>
+                  <IconArrowRight className="w-4 h-4 text-telemetry-emerald" />
+                </Link>
+
+                <Link
+                  href="#guias"
+                  className="inline-flex items-center justify-center px-4 py-3 rounded-lg bg-surface-subtle hover:bg-surface-canvas border border-border-hairline text-primary font-headline text-sm font-semibold transition-all duration-200 hover:border-secondary"
+                >
+                  Ver guías prácticas
                 </Link>
 
                 <Link

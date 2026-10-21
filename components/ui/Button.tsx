@@ -40,9 +40,9 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "px-3 py-1.5 text-xs rounded-md min-h-[36px]",
-  md: "px-4 py-2.5 text-sm rounded-lg min-h-[44px]",
-  lg: "px-6 py-3.5 text-base rounded-xl min-h-[48px]",
+  sm: "px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md min-h-[38px]",
+  md: "px-5 py-2.5 text-[15px] sm:text-base font-bold rounded-lg min-h-[46px]",
+  lg: "px-7 py-3.5 text-base sm:text-[17px] font-bold rounded-xl min-h-[52px]",
 };
 
 /**

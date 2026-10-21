@@ -124,7 +124,7 @@ export default function Callout({
           <p className={`font-heading font-bold text-base sm:text-lg ${config.titleClass} mb-2 tracking-tight`}>
             {displayTitle}
           </p>
-          <div className="text-[15px] sm:text-base leading-[1.68]">{children}</div>
+          <div className="text-base sm:text-[17px] leading-[1.7] font-body">{children}</div>
         </div>
       </div>
     </aside>

@@ -4,6 +4,9 @@ import Breadcrumbs from "@/components/content/Breadcrumbs";
 import Callout from "@/components/content/Callout";
 import Kbd from "@/components/ui/Kbd";
 import Badge from "@/components/ui/Badge";
+import TechnicalDiagram from "@/components/content/TechnicalDiagram";
+import ArticleTOC from "@/components/content/ArticleTOC";
+import DiagnosticComparison from "@/components/content/DiagnosticComparison";
 
 export const metadata: Metadata = {
   title: {
@@ -42,7 +45,7 @@ export default function MejorarPCAntiguoPage() {
         url: "https://myofixina.com/rendimiento/mejorar-pc-antiguo-sin-gastar-dinero/",
         inLanguage: "es-ES",
         datePublished: "2026-10-08",
-        dateModified: "2026-10-08",
+        dateModified: "2026-10-14",
         publisher: {
           "@type": "Organization",
           name: "MyOfixina",
@@ -109,6 +112,48 @@ export default function MejorarPCAntiguoPage() {
     ],
   };
 
+  const tocItems = [
+    { id: "punto-partida", label: "Identifica tu punto de partida" },
+    { id: "metodologia", label: "El ciclo seguro de optimización" },
+    { id: "software-inicio", label: "Programas de inicio en Windows" },
+    { id: "software-energia", label: "Plan de energía y rendimiento" },
+    { id: "software-efectos", label: "Efectos visuales y respuesta" },
+    { id: "software-disco", label: "Espacio en disco y temporales" },
+    { id: "software-procesos", label: "Procesos en segundo plano" },
+    { id: "mantenimiento-polvo", label: "Mantenimiento físico y polvo" },
+    { id: "limites-hardware", label: "Límites reales: HDD vs. SSD" },
+    { id: "riesgos-matices", label: "Riesgos y qué no tocar" },
+    { id: "faq", label: "Preguntas frecuentes" },
+  ];
+
+  const diagnosticMetrics = [
+    {
+      label: "Carga y tiempo de respuesta al arrancar",
+      before: "Múltiples servicios y aplicaciones compitiendo por disco y CPU; el escritorio tarda en responder.",
+      after: "Arranque limpio con solo los servicios esenciales; respuesta ágil del puntero e iconos.",
+    },
+    {
+      label: "Programas residentes en segundo plano",
+      before: "Lanzadores, utilidades, mensajería y sincronizadores consumiendo memoria de forma continua.",
+      after: "Se ejecutan únicamente cuando tú decides abrirlos de forma manual para trabajar o jugar.",
+    },
+    {
+      label: "Margen de memoria RAM disponible",
+      before: "Gran parte de la memoria reservada por procesos inactivos, reduciendo el margen de maniobra.",
+      after: "Memoria despejada y disponible para el navegador habitual y tus programas principales.",
+    },
+    {
+      label: "Comportamiento del disco mecánico (HDD)",
+      before: "Cola de lectura saturada durante minutos mientras el cabezal atiende decenas de peticiones simultáneas.",
+      after: "Menor contención de accesos simultáneos y reducción de tirones mecánicos prolongados.",
+    },
+    {
+      label: "Apertura del navegador de uso diario",
+      before: "Retardo apreciable con ventanas en blanco y bloqueos temporales al cargar varias pestañas.",
+      after: "Apertura más fluida y respuesta inmediata de la interfaz al empezar a navegar.",
+    },
+  ];
+
   return (
     <>
       {/* Datos estructurados Schema.org */}
@@ -117,916 +162,827 @@ export default function MejorarPCAntiguoPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        {/* 1. Migas de pan semánticas */}
-        <Breadcrumbs
-          items={[
-            { label: "Inicio", href: "/" },
-            {
-              label:
-                "Cómo mejorar el rendimiento de un PC antiguo sin gastar dinero",
-            },
-          ]}
-        />
-
-        {/* 2. Cabecera editorial y Ficha técnica de partida */}
-        <header className="mt-4 mb-8">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <Badge variant="teal">Rendimiento</Badge>
-            <Badge variant="neutral">Guía práctica</Badge>
+      {/* Franja superior de Migas de pan y Estado */}
+      <div className="w-full bg-surface-canvas border-b border-border-hairline">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <Breadcrumbs
+            className="my-0"
+            includeJsonLd={false}
+            items={[
+              { label: "Inicio", href: "/" },
+              { label: "Rendimiento", href: "/#areas" },
+              {
+                label:
+                  "Cómo mejorar el rendimiento de un PC antiguo sin gastar dinero",
+              },
+            ]}
+          />
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-secondary-container/40 text-on-secondary-container font-mono text-xs font-bold">
+              <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+              PROCEDIMIENTO REVERSIBLE
+            </span>
+            <span className="text-on-surface-variant text-xs hidden md:inline font-mono">
+              Windows 11 &amp; 10 • 0 €
+            </span>
           </div>
+        </div>
+      </div>
 
-          <h1 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-[2.25rem] text-brand-navy tracking-tight leading-tight sm:leading-tight mb-4">
-            Cómo mejorar el rendimiento de un PC antiguo sin gastar dinero
-          </h1>
-
-          {/* Ficha técnica informativa */}
-          <div className="flex flex-wrap items-center gap-y-2.5 gap-x-4 text-xs sm:text-sm py-3 px-4 sm:px-5 bg-surface rounded-xl border border-border-subtle shadow-2xs">
-            <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-brand-navy">Dificultad:</span>
-              <span className="text-brand-navy font-medium">Fácil / Media</span>
+      {/* Cabecera Editorial Principal */}
+      <header className="w-full bg-surface-canvas border-b border-border-hairline">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 pt-8 pb-10">
+          <div className="max-w-4xl space-y-4">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <Badge variant="navy">HARDWARE &amp; RENDIMIENTO</Badge>
+              <Badge variant="neutral">GUÍA PASO A PASO</Badge>
+              <span className="editorial-meta text-xs sm:text-[13px] px-2.5 py-1 rounded bg-surface-container-high font-medium">
+                10 min de lectura práctica
+              </span>
+              <span className="editorial-meta text-xs sm:text-[13px] hidden sm:inline">
+                Revisión 2.1 • Herramientas nativas
+              </span>
             </div>
-            <span className="text-border-subtle select-none">•</span>
-            <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-brand-navy">Coste:</span>
-              <span className="text-brand-navy font-medium">0 € (Herramientas nativas)</span>
-            </div>
-            <span className="text-border-subtle select-none">•</span>
-            <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-brand-navy">Sistema:</span>
-              <span className="text-brand-teal-dark font-medium">Windows 11 y Windows 10</span>
-            </div>
-          </div>
-        </header>
 
-        {/* 3. Introducción */}
-        <section className="text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] space-y-4 mb-10">
-          <p>
-            Si tienes un PC de varios años y notas que cada vez responde peor, lo
-            primero que hay que decir es esto:{" "}
-            <strong className="font-bold text-brand-navy">
-              no todos los síntomas de «PC antiguo lento» tienen la misma causa, y
-              no todos se arreglan gastando dinero
-            </strong>
-            .
-          </p>
-          <p>
-            Una parte importante del rendimiento perdido en equipos antiguos puede
-            estar relacionada con años de acumulación de programas que arrancan
-            solos, configuraciones poco adecuadas para el uso actual, problemas
-            de mantenimiento o procesos que consumen recursos en segundo plano. En
-            otros casos, la limitación está en el propio hardware.
-          </p>
-          <p>
-            Esta guía reúne cambios que merece la pena revisar en un equipo
-            antiguo. En cada caso explicamos qué puedes esperar, qué limitaciones
-            tiene y cómo comprobar si ha funcionado en tu PC. No todos los equipos
-            reaccionan igual a los mismos ajustes.
-          </p>
-        </section>
+            <h1 className="editorial-h1">
+              Cómo mejorar el rendimiento de un PC antiguo sin gastar dinero
+            </h1>
 
-        {/* 4. Bloque de punto de partida y Metodología */}
-        <section
-          className="mb-12 bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-xs"
-          aria-labelledby="punto-partida-heading"
-        >
-          <h2
-            id="punto-partida-heading"
-            className="font-heading font-bold text-xl sm:text-2xl text-brand-navy tracking-tight mb-4"
-          >
-            Antes de empezar: identifica tu punto de partida
-          </h2>
-
-          <div className="text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] space-y-4">
-            <p>
-              Si todavía no lo has hecho, te recomendamos leer primero{" "}
-              <strong className="font-semibold text-brand-navy">
-                «Cómo saber qué limita el rendimiento de tu PC: CPU, GPU, RAM o
-                disco»
-              </strong>
-              . Ese artículo te ayudará a investigar si tu limitación principal
-              está en el procesador, la memoria RAM, el almacenamiento o una
-              combinación de factores.
-            </p>
-            <p className="text-sm text-brand-navy/90">
-              No es obligatorio leerlo antes de seguir esta guía, pero sí puede
-              ayudarte a priorizar los cambios adecuados para tu caso.
+            <p className="editorial-lead">
+              Guía práctica para poner a punto tu ordenador sin comprar nada:
+              qué cambiar paso a paso, cómo medir si funciona de verdad y qué
+              ajustes no merece la pena tocar.
             </p>
 
-            <div className="pt-2">
-              <p className="font-semibold text-brand-navy">
-                Hay otro paso que sí conviene realizar antes de modificar nada:{" "}
-                <span className="underline decoration-brand-teal-dark decoration-2">
-                  anota tu punto de partida
-                </span>
-                .
-              </p>
-              <p className="mt-2">
-                Puedes cronometrar cuánto tarda el PC en arrancar y abrir tus
-                tres programas habituales, o registrar el uso de memoria RAM
-                cuando el equipo está encendido sin realizar tareas exigentes. Si
-                sospechas que existe un problema térmico, registra también las
-                temperaturas bajo una carga comparable.
-              </p>
-              <p className="mt-2 text-sm text-brand-navy/90">
-                No necesitas medirlo todo. Elige una o dos señales relacionadas
-                con el problema que quieres mejorar y utiliza siempre que sea
-                posible las mismas condiciones antes y después.
-              </p>
-            </div>
-
-            {/* Metodología MyOfixina */}
-            <div className="mt-6 pt-5 border-t border-border-subtle">
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">
-                Principio metodológico MyOfixina
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-brand-navy text-white px-5 py-4 rounded-xl text-center font-heading font-bold text-xs sm:text-sm tracking-wide">
-                <span>1. MEDIR</span>
-                <span className="text-action-lime hidden sm:inline" aria-hidden="true">→</span>
-                <span>2. CAMBIAR UNA SOLA COSA</span>
-                <span className="text-action-lime hidden sm:inline" aria-hidden="true">→</span>
-                <span>3. VOLVER A MEDIR</span>
+            {/* Ficha técnica informativa */}
+            <div className="flex flex-wrap items-center gap-y-2 gap-x-4 sm:gap-x-5 text-xs sm:text-sm py-3 px-3.5 sm:px-5 bg-surface-container-low rounded-xl border border-border-hairline font-medium text-on-surface">
+              <div className="flex items-center gap-2">
+                <span className="text-on-surface-variant">Dificultad:</span>
+                <span className="font-bold text-primary">Fácil / Media</span>
               </div>
-              <p className="text-xs sm:text-sm text-brand-navy mt-3 leading-relaxed">
-                Si aplicas diez cambios a la vez, será difícil saber cuál ha
-                marcado la diferencia. También podrías introducir un problema sin
-                identificar qué modificación lo ha causado. Ninguna métrica aislada
-                debe tomarse como diagnóstico definitivo sin interpretar el contexto.
-              </p>
+              <span className="text-outline-variant select-none hidden sm:inline">•</span>
+              <div className="flex items-center gap-2">
+                <span className="text-on-surface-variant">Coste:</span>
+                <span className="font-bold text-secondary">0 € (Nativo)</span>
+              </div>
+              <span className="text-outline-variant select-none hidden sm:inline">•</span>
+              <div className="flex items-center gap-2">
+                <span className="text-on-surface-variant">Sistemas:</span>
+                <span className="font-bold text-primary">Windows 11 / 10</span>
+              </div>
+              <span className="text-outline-variant select-none hidden sm:inline">•</span>
+              <div className="flex items-center gap-2">
+                <span className="text-on-surface-variant">Riesgo:</span>
+                <span className="font-bold text-telemetry-emerald">Bajo (Reversible)</span>
+              </div>
+            </div>
+
+            {/* Resumen Ejecutivo / En pocas palabras */}
+            <div className="p-5 sm:p-6 rounded-xl bg-surface-container-low border border-border-hairline shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-6">
+              <div className="space-y-1.5">
+                <span className="font-mono text-xs uppercase font-bold text-secondary flex items-center gap-1.5 tracking-wider">
+                  <span className="w-2 h-2 rounded-full bg-secondary"></span>
+                  En pocas palabras (Resumen de partida)
+                </span>
+                <p className="font-body text-sm sm:text-base text-on-surface leading-relaxed max-w-3xl">
+                  La lentitud de un PC antiguo no siempre se arregla gastando dinero.
+                  Reduciendo programas de inicio innecesarios, ajustando efectos visuales
+                  y limpiando el polvo del disipador puedes recuperar agilidad de respuesta.
+                  Si tu equipo tiene un disco duro mecánico (HDD), explicamos por qué
+                  un disco sólido (SSD) es la única inversión que transforma de verdad el equipo.
+                </p>
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </header>
 
-        {/* 5. Pasos estructurados de Software */}
-        <section className="mb-12" aria-labelledby="software-heading">
-          <div className="border-b border-border-subtle pb-3 mb-8">
-            <h2
-              id="software-heading"
-              className="font-heading text-xl sm:text-2xl font-bold text-brand-navy tracking-tight"
-            >
-              Cambios de software: los que merece la pena revisar
-            </h2>
-            <p className="text-xs sm:text-sm text-brand-navy mt-1">
-              Ajustes nativos de Windows, reversibles y sin instalar aplicaciones de terceros.
-            </p>
-          </div>
+      {/* Contenedor Asimétrico Editorial (12 Columnas) */}
+      <main className="w-full bg-background">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            
+            {/* Columna Lateral Izquierda (4 columnas): TOC Adhesivo y Fichas */}
+            <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-20 order-2 lg:order-1 min-w-0 max-w-full">
+              {/* Índice de navegación */}
+              <ArticleTOC items={tocItems} />
 
-          <div className="space-y-10">
-            {/* Paso 1 */}
-            <div className="bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-4">
-                <span
-                  className="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center text-sm font-extrabold shrink-0"
-                  aria-hidden="true"
-                >
-                  1
-                </span>
-                <h3 className="font-heading font-bold text-lg sm:text-xl text-brand-navy tracking-tight">
-                  Revisa los programas que arrancan con Windows
+              {/* Ficha de Requisitos Previos */}
+              <div className="p-5 rounded-xl bg-surface-canvas border border-border-hairline shadow-xs space-y-3">
+                <h3 className="font-headline text-xs font-bold uppercase tracking-wider text-primary">
+                  Requisitos del Procedimiento
                 </h3>
+                <ul className="space-y-2.5 font-body text-xs sm:text-[13px] text-on-surface-variant">
+                  <li className="flex items-center gap-2">
+                    <span className="text-secondary font-bold">✓</span>
+                    Cuenta de usuario con permisos de administrador.
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-secondary font-bold">✓</span>
+                    Windows 10 o Windows 11 instalado.
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="text-secondary font-bold">✓</span>
+                    Un cronómetro (el del móvil) para medir antes y después.
+                  </li>
+                  <li className="flex items-center gap-2 text-status-danger font-medium">
+                    <span className="text-status-danger font-bold">✕</span>
+                    No requiere instalar aplicaciones de terceros.
+                  </li>
+                </ul>
               </div>
 
-              <div className="text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] space-y-4">
-                <p>
-                  Cada programa que se inicia automáticamente puede añadir tiempo
-                  al arranque y consumir recursos en segundo plano, aunque no lo
-                  estés utilizando. En un equipo antiguo con recursos limitados,
-                  reducir los programas innecesarios puede mejorar la experiencia
-                  de uso.
+              {/* Tarjeta de Seguridad y Confianza */}
+              <div className="p-5 rounded-xl bg-surface-tech-dark text-white border border-border-tech shadow-xs space-y-2.5">
+                <div className="flex items-center gap-2 text-telemetry-emerald font-headline text-xs font-bold uppercase tracking-wider">
+                  <span className="w-2 h-2 rounded-full bg-telemetry-emerald"></span>
+                  Garantía de Seguridad
+                </div>
+                <p className="font-body text-xs text-surface-variant leading-relaxed">
+                  En MyOfixina nunca recomendamos programas de limpieza que modifiquen
+                  el registro ni scripts agresivos. Todos los pasos son estándar de
+                  Windows y totalmente reversibles.
                 </p>
+              </div>
+            </aside>
 
+            {/* Columna Principal de Contenido (8 columnas) */}
+            <article className="lg:col-span-8 space-y-12 order-1 lg:order-2 min-w-0 max-w-full">
+              
+              {/* Introducción Editorial */}
+              <section className="editorial-body space-y-5">
                 <p>
-                  Abre el Administrador de tareas presionando{" "}
-                  <span className="inline-flex items-center gap-1 font-mono">
-                    <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>Esc</Kbd>
-                  </span>{" "}
-                  y busca la sección{" "}
-                  <strong className="font-semibold text-brand-navy">
-                    Aplicaciones de inicio
-                  </strong>
-                  . Según la versión de Windows, la sección puede aparecer con un
-                  nombre ligeramente diferente.
-                </p>
-
-                <p>
-                  Revisa especialmente los programas que Windows identifica con un
-                  impacto de inicio alto. Ese indicador ayuda a priorizar la
-                  revisión, pero{" "}
-                  <strong className="font-semibold text-brand-navy">
-                    no significa que debas desactivar automáticamente todo lo que
-                    aparezca con impacto alto
+                  Si tienes un PC de varios años y notas que cada vez responde peor, lo
+                  primero que hay que decir es esto:{" "}
+                  <strong className="font-bold text-primary">
+                    no todos los síntomas de «PC antiguo lento» tienen la misma causa, y
+                    no todos se arreglan gastando dinero
                   </strong>
                   .
                 </p>
-
                 <p>
-                  Pregúntate si realmente necesitas que cada programa se abra al
-                  iniciar Windows. Algunas aplicaciones de mensajería, lanzadores o
-                  utilidades pueden iniciarse manualmente cuando las necesites.
+                  Una parte importante del rendimiento perdido en equipos antiguos suele
+                  estar relacionada con años de acumulación de programas que arrancan
+                  solos, configuraciones poco adecuadas para el uso actual, problemas
+                  de mantenimiento térmico o procesos que consumen recursos en segundo plano. En
+                  otros casos, la limitación está en la propia tecnología del hardware.
                 </p>
+                <p>
+                  Esta guía reúne los cambios que realmente merece la pena revisar en un equipo
+                  antiguo. En cada caso explicamos qué puedes esperar, qué limitaciones
+                  tiene y cómo comprobar si ha funcionado en tu PC con mediciones objetivas.
+                </p>
+              </section>
 
-                <Callout
-                  type="warning"
-                  title="Precaución con componentes desconocidos"
-                  className="my-4"
-                >
+              {/* 1. Identifica tu punto de partida */}
+              <section id="punto-partida" className="space-y-6 scroll-mt-24">
+                <div className="border-b border-border-hairline pb-3">
+                  <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider block mb-1">
+                    FASE 01 // DIAGNÓSTICO PREVIO
+                  </span>
+                  <h2 className="editorial-h2">
+                    Antes de empezar: identifica tu punto de partida
+                  </h2>
+                </div>
+
+                <div className="editorial-body space-y-4">
                   <p>
-                    No desactives componentes que no reconozcas sin investigar
-                    primero su función. Si tienes dudas sobre un elemento
-                    relacionado con la seguridad, los controladores o el
-                    funcionamiento del hardware, déjalo como está hasta
-                    identificarlo. Desactivar una aplicación del inicio no equivale
-                    a desinstalarla: normalmente puedes volver a habilitarla desde
-                    la misma sección.
+                    Antes de modificar cualquier ajuste del sistema, conviene responder
+                    a una pregunta fundamental:{" "}
+                    <strong className="font-semibold text-primary">
+                      ¿dónde se produce exactamente el embudo de velocidad?
+                    </strong>
                   </p>
-                </Callout>
-
-                {/* Bloque Comprobación */}
-                <div className="mt-5 p-4 sm:p-5 rounded-xl bg-quick-answer-bg/60 border border-brand-teal-dark/30">
-                  <div className="flex items-center gap-2 mb-2 text-brand-teal-dark font-heading font-bold text-sm sm:text-base">
-                    <span aria-hidden="true">✓</span>
-                    <h4>Cómo comprobarlo</h4>
-                  </div>
-                  <p className="text-xs sm:text-sm text-brand-navy leading-relaxed">
-                    Mide el tiempo de arranque antes y después. Comprueba también si
-                    el equipo responde mejor durante los primeros minutos de uso.
-                    El resultado dependerá de cuántos programas innecesarios se
-                    iniciaban y de los recursos que consumían.
+                  <p>
+                    El rendimiento no se degrada en abstracto. Se frena en un componente concreto
+                    cuando alcanza su límite físico o lógico: el procesador (CPU), la memoria RAM,
+                    el disco de almacenamiento o la temperatura.
                   </p>
                 </div>
-              </div>
-            </div>
 
-            {/* Paso 2 */}
-            <div className="bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-4">
-                <span
-                  className="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center text-sm font-extrabold shrink-0"
-                  aria-hidden="true"
-                >
-                  2
-                </span>
-                <h3 className="font-heading font-bold text-lg sm:text-xl text-brand-navy tracking-tight">
-                  Revisa el plan de energía
-                </h3>
-              </div>
+                {/* Diagrama 1: Cuello de botella */}
+                <TechnicalDiagram
+                  src="/images/diagrama-cuello-botella.svg"
+                  alt="Esquema diagnóstico para identificar si el cuello de botella es CPU, Memoria, Disco o Temperatura en Windows"
+                  caption="Los 4 componentes principales que pueden limitar la velocidad de un PC antiguo. Abrir el Administrador de tareas te permite verificar cuál de ellos se encuentra al 100% durante tus tareas habituales."
+                  badge="DIAGRAMA DIAGNÓSTICO"
+                />
 
-              <div className="text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] space-y-4">
-                <p>
-                  Los planes de energía de Windows pueden influir en cómo se gestiona
-                  el rendimiento y el consumo del procesador. En algunos equipos,
-                  un perfil orientado al rendimiento puede reducir ciertas
-                  limitaciones relacionadas con la gestión energética, pero el
-                  efecto real depende del hardware, la configuración y la carga de
-                  trabajo.
-                </p>
-
-                <p>
-                  Para comprobar las opciones disponibles, busca{" "}
-                  <strong className="font-semibold text-brand-navy">
-                    Editar plan de energía
-                  </strong>{" "}
-                  o{" "}
-                  <strong className="font-semibold text-brand-navy">
-                    Elegir un plan de energía
-                  </strong>{" "}
-                  en el menú Inicio. Los nombres y las opciones pueden variar según
-                  la versión de Windows, el fabricante y el tipo de equipo.
-                </p>
-
-                <div className="bg-surface rounded-xl border border-border-subtle p-4 my-2">
-                  <p className="font-semibold text-xs sm:text-sm text-brand-navy mb-2">
-                    Antes de cambiarlo, ten en cuenta lo siguiente:
+                <div className="editorial-body space-y-4">
+                  <p className="font-semibold text-primary">
+                    Anota tus números de partida antes de cambiar nada:
                   </p>
-                  <ul className="text-xs sm:text-sm text-brand-navy space-y-1.5 list-disc list-inside">
-                    <li>La mejora depende del procesador, la configuración y la carga de trabajo.</li>
-                    <li>En algunos equipos, el efecto será prácticamente imperceptible; no existe una mejora universal.</li>
-                    <li>En un portátil, un perfil orientado al rendimiento puede aumentar el consumo y reducir la autonomía.</li>
-                    <li>El plan de energía no puede convertir un procesador antiguo en uno más potente ni solucionar por sí solo un cuello de botella de hardware.</li>
+                  <p>
+                    Coge el cronómetro del teléfono y mide exactamente cuánto tarda tu ordenador
+                    en completar dos acciones cotidianas:
+                  </p>
+                  <ul className="space-y-2 list-disc list-inside pl-2">
+                    <li>
+                      <strong className="font-medium text-primary">Tiempo de arranque:</strong>{" "}
+                      desde que pulsas el botón de encendido hasta que el escritorio se muestra estable y el cursor deja de cargar.
+                    </li>
+                    <li>
+                      <strong className="font-medium text-primary">Tiempo de apertura del navegador:</strong>{" "}
+                      cuántos segundos tarda en abrirse tu navegador habitual (Chrome, Edge o Firefox) recién encendido el equipo.
+                    </li>
+                  </ul>
+                  <p className="editorial-meta text-xs sm:text-sm">
+                    No necesitas medirlo todo. Anota estos dos datos en un papel; serán tu referencia objetiva para saber si cada ajuste ha servido de algo o si conviene revertirlo.
+                  </p>
+                </div>
+              </section>
+
+              {/* 2. Metodología MyOfixina */}
+              <section id="metodologia" className="space-y-6 scroll-mt-24">
+                <div className="border-b border-border-hairline pb-3">
+                  <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider block mb-1">
+                    FASE 02 // MÉTODO DE TRABAJO
+                  </span>
+                  <h2 className="editorial-h2">
+                    El ciclo seguro: Medir → Cambiar una sola cosa → Volver a medir
+                  </h2>
+                </div>
+
+                <div className="editorial-body space-y-4">
+                  <p>
+                    El error más común al intentar acelerar un ordenador es aplicar
+                    diez trucos diferentes al mismo tiempo sin orden ni comprobación.
+                  </p>
+                  <p>
+                    Si cambias diez ajustes a la vez y el ordenador mejora, no sabrás
+                    cuál ha marcado la diferencia. Y si el ordenador empieza a dar errores
+                    o se comporta de forma extraña, no podrás saber qué cambio ha sido el culpable.
+                  </p>
+                </div>
+
+                {/* Diagrama 2: Método de trabajo */}
+                <TechnicalDiagram
+                  src="/images/diagrama-metodo-medir-cambiar.svg"
+                  alt="Infografía del ciclo metodológico seguro de MyOfixina: Medir punto de partida, aplicar una sola modificación y volver a medir."
+                  caption="Principio metodológico fundamental: aplicar un solo cambio por ciclo permite atribuir resultados con total certeza y revertir cualquier ajuste que no aporte ventajas tangibles."
+                  badge="REGLA METODOLÓGICA"
+                />
+              </section>
+
+              {/* 3. Cambios de software paso a paso */}
+              <section id="software-inicio" className="space-y-8 scroll-mt-24">
+                <div className="border-b border-border-hairline pb-3">
+                  <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider block mb-1">
+                    FASE 03 // PROCEDIMIENTOS DE SOFTWARE
+                  </span>
+                  <h2 className="editorial-h2">
+                    Cambios de software: los que merece la pena revisar
+                  </h2>
+                  <p className="editorial-meta text-sm mt-1">
+                    Ajustes nativos de Windows, completamente reversibles y sin instalar herramientas sospechosas.
+                  </p>
+                </div>
+
+                {/* Paso 1: Programas de inicio */}
+                <div className="bg-surface-canvas rounded-xl border border-border-hairline p-6 sm:p-8 shadow-xs space-y-5">
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-heading font-bold text-sm shrink-0">
+                      1
+                    </span>
+                    <h3 className="editorial-h3">
+                      Revisa los programas que arrancan con Windows
+                    </h3>
+                  </div>
+
+                  <div className="editorial-body space-y-4">
+                    <p>
+                      Cada programa que se inicia automáticamente añade tiempo al arranque
+                      y consume memoria RAM en segundo plano de forma continuada, aunque no lo
+                      estés utilizando. En un equipo antiguo con recursos limitados,
+                      reducir estos programas es casi siempre la medida gratuita más eficaz.
+                    </p>
+
+                    <p>
+                      Abre el Administrador de tareas presionando el atajo{" "}
+                      <span className="inline-flex items-center gap-1 font-mono text-xs">
+                        <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>Esc</Kbd>
+                      </span>{" "}
+                      y haz clic en la pestaña{" "}
+                      <strong className="font-semibold text-primary">
+                        Aplicaciones de inicio
+                      </strong>
+                      .
+                    </p>
+                  </div>
+
+                  {/* Diagrama 3: Decisión de inicio */}
+                  <TechnicalDiagram
+                    src="/images/diagrama-programas-inicio.svg"
+                    alt="Esquema de decisión para aplicaciones de inicio en Windows: qué programas es seguro desactivar y cuáles conservar"
+                    caption="Criterio de seguridad para el Administrador de tareas: desactiva lanzadores de juegos y mensajería secundaria; mantén siempre los controladores de sonido, panel gráfico y seguridad."
+                    badge="CRITERIO DE DECISIÓN"
+                  />
+
+                  <Callout
+                    type="warning"
+                    title="Precaución con componentes que no conozcas"
+                  >
+                    <p>
+                      No desactives componentes cuyo nombre desconozcas sin investigar
+                      primero su función en un buscador. Si tienes dudas sobre un elemento
+                      relacionado con el audio, la seguridad o el teclado de tu portátil, déjalo
+                      como está. Desactivar una aplicación del inicio no la borra ni la desinstala:
+                      puedes volver a habilitarla en cualquier momento desde la misma ventana.
+                    </p>
+                  </Callout>
+
+                  {/* Bloque Comprobación */}
+                  <div className="p-4 sm:p-5 rounded-lg bg-surface-container-low border border-border-hairline space-y-1.5">
+                    <div className="flex items-center gap-2 text-secondary font-heading font-bold text-sm sm:text-base">
+                      <span aria-hidden="true">✓</span>
+                      <h4>Cómo comprobar si ha funcionado</h4>
+                    </div>
+                    <p className="font-body text-xs sm:text-sm text-on-surface leading-relaxed">
+                      Reinicia el ordenador y mide el tiempo de arranque con el cronómetro.
+                      Comprueba también si el escritorio responde con mayor soltura durante los
+                      primeros minutos de uso. La mejora dependerá de cuántos programas innecesarios
+                      arrancaban antes.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Paso 2: Plan de energía */}
+                <div id="software-energia" className="bg-surface-canvas rounded-xl border border-border-hairline p-6 sm:p-8 shadow-xs space-y-5 scroll-mt-24">
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-heading font-bold text-sm shrink-0">
+                      2
+                    </span>
+                    <h3 className="editorial-h3">
+                      Revisa el plan de energía de Windows
+                    </h3>
+                  </div>
+
+                  <div className="editorial-body space-y-4">
+                    <p>
+                      Los planes de energía de Windows gestionan la frecuencia con la que el
+                      procesador sube o baja de velocidad según la carga de trabajo. En algunos
+                      equipos de sobremesa antiguos, un perfil de energía excesivamente conservador
+                      (como «Economizador») puede retrasar innecesariamente la respuesta del procesador.
+                    </p>
+                    <p>
+                      Para revisarlo, pulsa la tecla Windows, escribe{" "}
+                      <strong className="font-semibold text-primary">
+                        Elegir un plan de energía
+                      </strong>{" "}
+                      y pulsa Enter.
+                    </p>
+
+                    <div className="p-4 rounded-lg bg-surface-container-low border border-border-hairline text-xs sm:text-sm space-y-2">
+                      <p className="font-bold text-primary">
+                        Pautas clave para configurar el plan de energía:
+                      </p>
+                      <ul className="space-y-1.5 list-disc list-inside text-on-surface-variant">
+                        <li>En equipos de sobremesa, el perfil «Equilibrado» suele ser el más estable y adecuado.</li>
+                        <li>Si pruebas «Alto rendimiento», observa si notas más fluidez; si no hay diferencia, vuelve a «Equilibrado».</li>
+                        <li>En portátiles con batería, «Alto rendimiento» consumirá más energía y calentará más el chasis.</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Bloque Comprobación */}
+                  <div className="p-4 sm:p-5 rounded-lg bg-surface-container-low border border-border-hairline space-y-1.5">
+                    <div className="flex items-center gap-2 text-secondary font-heading font-bold text-sm sm:text-base">
+                      <span aria-hidden="true">✓</span>
+                      <h4>Cómo comprobar si ha funcionado</h4>
+                    </div>
+                    <p className="font-body text-xs sm:text-sm text-on-surface leading-relaxed">
+                      Ejecuta la tarea habitual en la que notabas retraso (por ejemplo, abrir documentos pesados o reproducir vídeo). Si la respuesta es igual, mantén el perfil Equilibrado para no elevar el consumo innecesariamente.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Paso 3: Efectos visuales */}
+                <div id="software-efectos" className="bg-surface-canvas rounded-xl border border-border-hairline p-6 sm:p-8 shadow-xs space-y-5 scroll-mt-24">
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-heading font-bold text-sm shrink-0">
+                      3
+                    </span>
+                    <h3 className="editorial-h3">
+                      Reduce los efectos visuales y animaciones innecesarias
+                    </h3>
+                  </div>
+
+                  <div className="editorial-body space-y-4">
+                    <p>
+                      Windows incluye sombras bajo las ventanas, animaciones al minimizar y
+                      transparencias translúcidas. En un procesador antiguo o con gráfica integrada
+                      muy básica, calcular estas animaciones puede restar agilidad a las ventanas.
+                    </p>
+                    <p>
+                      Busca en Inicio{" "}
+                      <strong className="font-semibold text-primary">
+                        Ajustar la apariencia y el rendimiento de Windows
+                      </strong>
+                      . Selecciona «Personalizar» y desactiva las animaciones de minimizar,
+                      las sombras de ventanas y las transparencias. Mantén activada la opción
+                      «Suavizar bordes para las fuentes de pantalla» para no perder nitidez en los textos.
+                    </p>
+                  </div>
+
+                  {/* Bloque Comprobación */}
+                  <div className="p-4 sm:p-5 rounded-lg bg-surface-container-low border border-border-hairline space-y-1.5">
+                    <div className="flex items-center gap-2 text-secondary font-heading font-bold text-sm sm:text-base">
+                      <span aria-hidden="true">✓</span>
+                      <h4>Cómo comprobar si ha funcionado</h4>
+                    </div>
+                    <p className="font-body text-xs sm:text-sm text-on-surface leading-relaxed">
+                      Abre y cierra ventanas del Explorador de archivos. Comprueba si el cambio entre aplicaciones se siente instantáneo y sin tirones gráficos.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Paso 4: Espacio en disco y temporales */}
+                <div id="software-disco" className="bg-surface-canvas rounded-xl border border-border-hairline p-6 sm:p-8 shadow-xs space-y-5 scroll-mt-24">
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-heading font-bold text-sm shrink-0">
+                      4
+                    </span>
+                    <h3 className="editorial-h3">
+                      Libera espacio en el disco y limpia archivos temporales
+                    </h3>
+                  </div>
+
+                  <div className="editorial-body space-y-4">
+                    <p>
+                      Tener un disco casi lleno (con menos del 10% o 15% de espacio libre)
+                      puede ralentizar el sistema operativo, ya que Windows necesita espacio
+                      libre continuo para la memoria virtual (archivo de paginación) y las
+                      actualizaciones automáticas.
+                    </p>
+                    <p>
+                      Accede a{" "}
+                      <strong className="font-semibold text-primary">
+                        Configuración → Sistema → Almacenamiento
+                      </strong>{" "}
+                      y pulsa en «Archivos temporales». Windows te mostrará descargas antiguas,
+                      versiones anteriores de actualizaciones e historiales de caché que puedes
+                      eliminar con total seguridad.
+                    </p>
+                  </div>
+
+                  <Callout type="tip" title="Sensor de almacenamiento de Windows">
+                    <p>
+                      Puedes activar el «Sensor de almacenamiento» integrado en Windows para que
+                      elimine automáticamente los archivos temporales de aplicaciones que ya no se
+                      utilizan, evitando que el disco vuelva a llenarse sin que te des cuenta.
+                    </p>
+                  </Callout>
+                </div>
+
+                {/* Paso 5: Procesos en segundo plano */}
+                <div id="software-procesos" className="bg-surface-canvas rounded-xl border border-border-hairline p-6 sm:p-8 shadow-xs space-y-5 scroll-mt-24">
+                  <div className="flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-heading font-bold text-sm shrink-0">
+                      5
+                    </span>
+                    <h3 className="editorial-h3">
+                      Investiga qué procesos consumen recursos en reposo
+                    </h3>
+                  </div>
+
+                  <div className="editorial-body space-y-4">
+                    <p>
+                      Abre el Administrador de tareas (
+                      <span className="font-mono text-xs">
+                        <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>Esc</Kbd>
+                      </span>
+                      ) y quédate observando la pestaña «Procesos» sin abrir ningún programa durante un minuto.
+                    </p>
+                    <p>
+                      En un equipo bien configurado, el uso de CPU en reposo debería oscilar
+                      entre el 1% y el 5%. Si observas que un programa desconocido mantiene la CPU
+                      o el Disco al 50% o al 100% de forma constante, investiga su nombre en internet
+                      para saber si pertenece a una aplicación que puedas desinstalar o configurar.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Tarjeta Bento Comparativa Antes vs Después */}
+                <DiagnosticComparison
+                  title="Comparativa Cualitativa: Comportamiento Antes vs. Después"
+                  subtitle="Ejemplo conceptual de lo que cambia en la experiencia de uso tras aplicar la limpieza de inicio y efectos."
+                  beforeTitle="Equipo con software acumulado"
+                  afterTitle="Equipo tras la puesta a punto"
+                  metrics={diagnosticMetrics}
+                  beforeNote="Múltiples programas compitiendo por CPU, disco y memoria RAM desde el primer segundo de encendido."
+                  afterNote="Arranque limpio, menor consumo en segundo plano y respuesta ágil al abrir tus herramientas de trabajo."
+                  disclaimer="Ejemplo ilustrativo conceptual: los resultados reales dependen del punto de partida de tu ordenador, especialmente de si utilizas disco mecánico (HDD) o de estado sólido (SSD), y del software acumulado. Te recomendamos comprobar tus propios tiempos con un cronómetro."
+                />
+              </section>
+
+              {/* 4. Mantenimiento físico y refrigeración */}
+              <section id="mantenimiento-polvo" className="space-y-6 scroll-mt-24">
+                <div className="border-b border-border-hairline pb-3">
+                  <span className="font-mono text-xs text-telemetry-crimson font-bold uppercase tracking-wider block mb-1">
+                    FASE 04 // MANTENIMIENTO FÍSICO
+                  </span>
+                  <h2 className="editorial-h2">
+                    Mantenimiento físico: polvo, temperatura y disipación
+                  </h2>
+                  <p className="editorial-meta text-sm mt-1">
+                    El impacto térmico directo en la velocidad del procesador.
+                  </p>
+                </div>
+
+                <div className="editorial-body space-y-4">
+                  <p>
+                    Ningún ajuste de Windows servirá de mucho si el ordenador sufre un problema
+                    físico de temperatura. Con los años, los ventiladores aspiran polvo del ambiente
+                    y lo comprimen contra las aletas de aluminio del disipador.
+                  </p>
+                  <p>
+                    Cuando ese tapón de polvo impide que el aire fresco enfríe el metal, el procesador
+                    alcanza su límite de seguridad (habitualmente entre 85 °C y 100 °C) y activa el
+                    mecanismo de protección denominado{" "}
+                    <strong className="font-semibold text-primary">Thermal Throttling</strong>.
+                  </p>
+                </div>
+
+                {/* Diagrama 4: Flujo térmico */}
+                <TechnicalDiagram
+                  src="/images/diagrama-flujo-termico.svg"
+                  alt="Esquema explicativo del estrangulamiento térmico y cómo el polvo acumulado en disipadores bloquea la disipación obligando al chip a bajar su frecuencia"
+                  caption="Mecanismo de protección térmica: para no destruirse por calor, la CPU reduce sus gigahercios drásticamente, haciendo que el equipo parezca funcionar a cámara lenta."
+                  badge="CADENA TÉRMICA EXPLICADA"
+                />
+
+                <Callout type="danger" title="Precauciones obligatorias para la limpieza física">
+                  <p>
+                    Si vas a limpiar el interior de una torre de sobremesa: apaga el equipo y desconecta
+                    el cable de la fuente. Sujeta siempre las aspas de los ventiladores con el dedo o un
+                    bastoncillo para que no giren libremente al aplicar aire comprimido (hacerlos girar
+                    a toda velocidad con aire puede quemar su rodamiento o generar corriente estática).
+                    Si tienes un portátil fino y no tienes experiencia abriéndolo, no fuerces las carcasas
+                    ni uses herramientas metálicas que puedan rayar la placa.
+                  </p>
+                </Callout>
+              </section>
+
+              {/* 5. Límites reales de hardware: HDD vs SSD */}
+              <section id="limites-hardware" className="space-y-6 scroll-mt-24">
+                <div className="border-b border-border-hairline pb-3">
+                  <span className="font-mono text-xs text-telemetry-amber font-bold uppercase tracking-wider block mb-1">
+                    FASE 05 // LÍMITES TÉCNICOS REALES
+                  </span>
+                  <h2 className="editorial-h2">
+                    Cuándo el software no es suficiente: el límite del disco mecánico
+                  </h2>
+                </div>
+
+                <div className="editorial-body space-y-4">
+                  <p>
+                    Es fundamental ser honestos:{" "}
+                    <strong className="font-semibold text-primary">
+                      si tu ordenador tiene el sistema operativo instalado en un disco duro mecánico tradicional (HDD), ningún ajuste de software conseguirá que vuele
+                    </strong>
+                    .
+                  </p>
+                  <p>
+                    Windows 10 y Windows 11 fueron diseñados pensando en discos de estado sólido (SSD).
+                    Un disco mecánico depende de un cabezal físico que debe moverse mecánicamente
+                    sobre platos giratorios. Cuando Windows solicita cientos de pequeños archivos a la vez,
+                    el cabezal no da abasto y el Administrador de tareas muestra el temido «Disco al 100%».
+                  </p>
+                </div>
+
+                {/* Diagrama 5: HDD vs SSD */}
+                <TechnicalDiagram
+                  src="/images/diagrama-hdd-vs-ssd.svg"
+                  alt="Comparativa técnica entre disco duro mecánico HDD y disco sólido SSD mostrando tiempos de acceso y por qué Windows satura los discos mecánicos"
+                  caption="Comparación de tiempos de acceso: un SSD es 200 veces más rápido respondiendo a peticiones aleatorias que un HDD magnético. Es la única modificación física que rejuvenece por completo un PC antiguo."
+                  badge="COMPARATIVA FÍSICA"
+                />
+
+                <div className="editorial-body space-y-4">
+                  <p>
+                    Los cambios gratuitos que hemos visto en esta guía (quitar programas de inicio,
+                    desactivar animaciones y liberar espacio) ayudan a reducir el número de peticiones
+                    que recibe tu disco, logrando que el equipo sea más utilizable.
+                  </p>
+                  <p>
+                    Pero si en el futuro decides realizar una mejora de hardware con presupuesto mínimo,
+                    sustituir el disco mecánico del sistema por un disco SSD SATA (cuyo coste suele rondar
+                    entre 20 € y 30 €) es la única inversión que transforma radicalmente la experiencia
+                    de uso, mucho más que ampliar la memoria RAM o cambiar el procesador.
+                  </p>
+                </div>
+              </section>
+
+              {/* 6. Riesgos y lo que no incluimos a propósito */}
+              <section id="riesgos-matices" className="space-y-6 scroll-mt-24">
+                <div className="border-b border-border-hairline pb-3">
+                  <span className="font-mono text-xs text-primary font-bold uppercase tracking-wider block mb-1">
+                    FASE 06 // CRITERIO Y TRANSPARENCIA
+                  </span>
+                  <h2 className="editorial-h2">
+                    Lo que no recomendamos a propósito: huye de las soluciones milagro
+                  </h2>
+                </div>
+
+                <div className="editorial-body space-y-4">
+                  <p>
+                    En internet abundan vídeos y artículos que prometen «multiplicar por diez los FPS»
+                    o «acelerar tu PC al máximo con un solo clic». Casi siempre implican descargar
+                    programas limpiadores de dudosa procedencia o ejecutar scripts que desactivan servicios
+                    críticos de Windows.
+                  </p>
+                  <p>
+                    En MyOfixina evitamos expresamente este tipo de recomendaciones por razones muy claras:
+                  </p>
+                  <ul className="space-y-3 pl-2">
+                    <li className="flex items-start gap-3">
+                      <span className="text-status-danger font-bold text-lg mt-[-2px]">•</span>
+                      <div>
+                        <strong className="font-semibold text-primary">Los limpiadores de registro no aportan velocidad:</strong>{" "}
+                        Windows no se ralentiza por tener entradas antiguas en el registro. Sin embargo, un limpiador automático que borre una clave necesaria puede provocar que un programa deje de abrirse o que el sistema no arranque.
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-status-danger font-bold text-lg mt-[-2px]">•</span>
+                      <div>
+                        <strong className="font-semibold text-primary">No desactives la seguridad de Windows:</strong>{" "}
+                        Desactivar Windows Defender para «ahorrar un 2% de CPU» deja tu equipo expuesto a malware. El rendimiento ganado no compensa jamás el riesgo de perder tus datos o contraseñas.
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-status-danger font-bold text-lg mt-[-2px]">•</span>
+                      <div>
+                        <strong className="font-semibold text-primary">Cuidado con las suites de fabricantes:</strong>{" "}
+                        Programas como Dragon Center, Armoury Crate o similares suelen consumir más memoria en segundo plano de lo que optimizan. Si no los usas para funciones específicas de hardware, desactívalos del inicio.
+                      </div>
+                    </li>
                   </ul>
                 </div>
+              </section>
 
-                {/* Bloque Comprobación */}
-                <div className="mt-5 p-4 sm:p-5 rounded-xl bg-quick-answer-bg/60 border border-brand-teal-dark/30">
-                  <div className="flex items-center gap-2 mb-2 text-brand-teal-dark font-heading font-bold text-sm sm:text-base">
-                    <span aria-hidden="true">✓</span>
-                    <h4>Cómo comprobarlo</h4>
-                  </div>
-                  <p className="text-xs sm:text-sm text-brand-navy leading-relaxed">
-                    Realiza la misma tarea antes y después del cambio. Observa si
-                    cambia el tiempo necesario para completarla, la fluidez o el
-                    comportamiento de las frecuencias del procesador, si dispones de
-                    herramientas para medirlas. No mantengas una configuración
-                    diferente solo porque su nombre parezca más potente: conserva el
-                    cambio únicamente si ofrece una ventaja útil para tu caso.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Paso 3 */}
-            <div className="bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-4">
-                <span
-                  className="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center text-sm font-extrabold shrink-0"
-                  aria-hidden="true"
-                >
-                  3
-                </span>
-                <h3 className="font-heading font-bold text-lg sm:text-xl text-brand-navy tracking-tight">
-                  Reduce los efectos visuales que no necesitas
-                </h3>
-              </div>
-
-              <div className="text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] space-y-4">
-                <p>
-                  Windows incluye animaciones, transparencias y otros efectos
-                  visuales. En equipos modernos su impacto suele ser reducido y no
-                  siempre produce una mejora perceptible al desactivarlos, pero en
-                  ordenadores con recursos gráficos o de sistema muy limitados
-                  puede ser una medida especialmente relevante.
-                </p>
-
-                <p>
-                  Busca en Inicio{" "}
-                  <strong className="font-semibold text-brand-navy">
-                    Ajustar la apariencia y el rendimiento de Windows
-                  </strong>
-                  . Desde esa ventana puedes seleccionar una configuración
-                  orientada al mejor rendimiento o elegir manualmente los efectos
-                  que quieres conservar.
-                </p>
-
-                <p>
-                  La opción de mejor rendimiento puede hacer que la interfaz tenga
-                  un aspecto más sencillo. Si prefieres mantener una apariencia
-                  agradable, prueba a desactivar únicamente los efectos más
-                  prescindibles (como animaciones de minimizar y sombras).
-                </p>
-
-                <p className="text-sm text-brand-navy/90">
-                  No esperes necesariamente una mejora importante en los FPS de los
-                  juegos ni en el tiempo de cálculo de aplicaciones exigentes:
-                  reducir efectos de escritorio aligera la interfaz gráfica, pero no
-                  resuelve todas las limitaciones de rendimiento.
-                </p>
-
-                {/* Bloque Comprobación */}
-                <div className="mt-5 p-4 sm:p-5 rounded-xl bg-quick-answer-bg/60 border border-brand-teal-dark/30">
-                  <div className="flex items-center gap-2 mb-2 text-brand-teal-dark font-heading font-bold text-sm sm:text-base">
-                    <span aria-hidden="true">✓</span>
-                    <h4>Cómo comprobarlo</h4>
-                  </div>
-                  <p className="text-xs sm:text-sm text-brand-navy leading-relaxed">
-                    Compara la respuesta de la interfaz, las animaciones y los
-                    cambios entre ventanas antes y después. Si apenas percibes una
-                    diferencia, puedes recuperar los efectos que prefieras sin
-                    temor a perder rendimiento tangible.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Paso 4 */}
-            <div className="bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-4">
-                <span
-                  className="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center text-sm font-extrabold shrink-0"
-                  aria-hidden="true"
-                >
-                  4
-                </span>
-                <h3 className="font-heading font-bold text-lg sm:text-xl text-brand-navy tracking-tight">
-                  Libera espacio en el disco cuando sea necesario
-                </h3>
-              </div>
-
-              <div className="text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] space-y-4">
-                <p>
-                  Disponer de muy poco espacio libre puede provocar problemas de
-                  rendimiento y funcionamiento, especialmente cuando Windows
-                  necesita espacio para archivos temporales, actualizaciones o
-                  memoria virtual. En discos mecánicos (HDD) puede existir además el
-                  impacto propio de su tecnología.
-                </p>
-
-                <p>
-                  El efecto depende del espacio realmente disponible, del tipo de
-                  unidad, de las tareas que realice el equipo y de otros factores.{" "}
-                  <strong className="font-semibold text-brand-navy">
-                    No existe un porcentaje universal de ocupación a partir del cual
-                    cualquier disco vaya a ralentizarse automáticamente
-                  </strong>
-                  . Esta métrica debe generar una hipótesis de trabajo, no un
-                  diagnóstico automático.
-                </p>
-
-                <p>
-                  Para empezar, abre{" "}
-                  <strong className="font-semibold text-brand-navy">
-                    Configuración → Sistema → Almacenamiento
-                  </strong>
-                  . Revisa qué categorías ocupan espacio y utiliza las opciones de
-                  limpieza de Windows para identificar archivos temporales que
-                  puedas eliminar. También puedes buscar{" "}
-                  <strong className="font-semibold text-brand-navy">
-                    Liberador de espacio en disco
-                  </strong>{" "}
-                  en el menú Inicio, si está disponible en tu versión de Windows.
-                </p>
-
-                <Callout
-                  type="warning"
-                  title="Precaución al eliminar archivos"
-                  className="my-4"
-                >
-                  <p>
-                    Antes de eliminar archivos, comprueba qué son y si los
-                    necesitas. No borres documentos personales ni archivos cuya
-                    función desconozcas simplemente porque ocupen mucho espacio. El
-                    Sensor de almacenamiento puede ayudarte a automatizar
-                    determinadas tareas de limpieza, pero revisa su configuración
-                    para asegurarte de que no elimina archivos que quieras
-                    conservar.
-                  </p>
-                </Callout>
-
-                <p className="text-sm text-brand-navy/90">
-                  Si tu equipo utiliza un HDD, recuerda que también puede sufrir
-                  limitaciones propias de su tecnología mecánica. Liberar espacio no
-                  lo convierte en un SSD ni soluciona por sí solo todos los
-                  problemas de almacenamiento.
-                </p>
-
-                {/* Bloque Comprobación */}
-                <div className="mt-5 p-4 sm:p-5 rounded-xl bg-quick-answer-bg/60 border border-brand-teal-dark/30">
-                  <div className="flex items-center gap-2 mb-2 text-brand-teal-dark font-heading font-bold text-sm sm:text-base">
-                    <span aria-hidden="true">✓</span>
-                    <h4>Cómo comprobarlo</h4>
-                  </div>
-                  <p className="text-xs sm:text-sm text-brand-navy leading-relaxed">
-                    Registra cuánto espacio libre tenías al empezar y comprueba si ha
-                    cambiado el comportamiento que querías mejorar. Si el problema
-                    era la falta de espacio para paginación o temporales, la
-                    limpieza puede ayudar; si el disco continúa saturado por una
-                    carga de trabajo continuada, habrá que investigar la causa.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Paso 5 */}
-            <div className="bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-xs">
-              <div className="flex items-center gap-3 mb-4">
-                <span
-                  className="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center text-sm font-extrabold shrink-0"
-                  aria-hidden="true"
-                >
-                  5
-                </span>
-                <h3 className="font-heading font-bold text-lg sm:text-xl text-brand-navy tracking-tight">
-                  Investiga qué procesos consumen recursos en segundo plano
-                </h3>
-              </div>
-
-              <div className="text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] space-y-4">
-                <p>
-                  Abre el Administrador de tareas (
-                  <span className="font-mono text-xs">
-                    <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>Esc</Kbd>
+              {/* 7. Preguntas Frecuentes (FAQ) */}
+              <section id="faq" className="space-y-6 scroll-mt-24">
+                <div className="border-b border-border-hairline pb-3">
+                  <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider block mb-1">
+                    FASE 07 // RESOLUCIÓN DE DUDAS
                   </span>
-                  ) y entra en la sección{" "}
-                  <strong className="font-semibold text-brand-navy">
-                    Procesos
-                  </strong>
-                  . Puedes ordenar la lista por CPU, Memoria o Disco para observar
-                  qué aplicaciones están utilizando más recursos.
-                </p>
+                  <h2 className="editorial-h2">
+                    Preguntas frecuentes sobre cómo mejorar un PC antiguo
+                  </h2>
+                </div>
 
-                <p>
-                  Si no estás realizando ninguna tarea exigente, comprueba si
-                  existe algún proceso que mantenga un consumo elevado durante un
-                  periodo prolongado. Podrías encontrar aplicaciones que no
-                  necesitas, actualizadores, procesos del navegador o programas
-                  instalados junto con otras aplicaciones. Sin embargo, un consumo
-                  elevado no significa automáticamente que un proceso sea
-                  innecesario o perjudicial.
-                </p>
+                <div className="space-y-4">
+                  <details className="group bg-surface-canvas rounded-xl border border-border-hairline p-5 [&_summary::-webkit-details-marker]:hidden shadow-2xs">
+                    <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-primary list-none select-none">
+                      <span>¿Cuánto puede mejorar realmente mi PC con estos cambios?</span>
+                      <span className="ml-4 shrink-0 text-secondary font-bold text-lg transition-transform group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-3 font-body text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-border-hairline pt-3">
+                      Depende del estado inicial del equipo. Un ordenador que lleva años
+                      acumulando programas de inicio o que sufre un problema concreto de
+                      mantenimiento puede beneficiarse más que otro que ya está bien
+                      configurado. No existe un porcentaje universal. Mide tu punto de
+                      partida y compara los resultados después de cada cambio.
+                    </p>
+                  </details>
 
-                <Callout
-                  type="danger"
-                  title="Seguridad del sistema"
-                  className="my-4"
+                  <details className="group bg-surface-canvas rounded-xl border border-border-hairline p-5 [&_summary::-webkit-details-marker]:hidden shadow-2xs">
+                    <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-primary list-none select-none">
+                      <span>¿Es seguro desactivar programas de inicio?</span>
+                      <span className="ml-4 shrink-0 text-secondary font-bold text-lg transition-transform group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-3 font-body text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-border-hairline pt-3">
+                      Puede serlo si identificas correctamente los programas y
+                      desactivas únicamente aquellos que no necesitas iniciar
+                      automáticamente. No desactives componentes de seguridad,
+                      controladores o utilidades esenciales sin saber qué hacen.
+                      Desactivar un programa del inicio normalmente no lo desinstala, y
+                      puedes volver a habilitarlo si lo necesitas.
+                    </p>
+                  </details>
+
+                  <details className="group bg-surface-canvas rounded-xl border border-border-hairline p-5 [&_summary::-webkit-details-marker]:hidden shadow-2xs">
+                    <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-primary list-none select-none">
+                      <span>¿Vale la pena limpiar el polvo si mi PC no hace mucho ruido?</span>
+                      <span className="ml-4 shrink-0 text-secondary font-bold text-lg transition-transform group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-3 font-body text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-border-hairline pt-3">
+                      Puede merecer la pena como mantenimiento, pero el ruido no es
+                      suficiente para determinar si existe un problema térmico. Si
+                      sospechas que el polvo está limitando el rendimiento, compara las
+                      temperaturas y el comportamiento del equipo bajo una carga similar
+                      antes y después de la limpieza.
+                    </p>
+                  </details>
+
+                  <details className="group bg-surface-canvas rounded-xl border border-border-hairline p-5 [&_summary::-webkit-details-marker]:hidden shadow-2xs">
+                    <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-primary list-none select-none">
+                      <span>¿Y si después de todo esto mi PC sigue yendo lento?</span>
+                      <span className="ml-4 shrink-0 text-secondary font-bold text-lg transition-transform group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-3 font-body text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-border-hairline pt-3">
+                      Es posible que el problema esté relacionado con el hardware, el
+                      almacenamiento, las temperaturas, una aplicación concreta u otra
+                      causa que todavía no hayas identificado. El siguiente paso es
+                      investigar qué limita realmente el rendimiento antes de comprar
+                      componentes o realizar cambios más complejos.
+                    </p>
+                  </details>
+
+                  <details className="group bg-surface-canvas rounded-xl border border-border-hairline p-5 [&_summary::-webkit-details-marker]:hidden shadow-2xs">
+                    <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-primary list-none select-none">
+                      <span>¿Tengo que instalar un programa para optimizar mi PC?</span>
+                      <span className="ml-4 shrink-0 text-secondary font-bold text-lg transition-transform group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-3 font-body text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-border-hairline pt-3">
+                      No necesariamente. Para revisar programas de inicio, procesos,
+                      almacenamiento y efectos visuales puedes empezar con herramientas
+                      integradas en Windows. Si necesitas investigar temperaturas,
+                      frecuencias o comportamiento bajo carga, puedes valorar
+                      herramientas de monitorización adecuadas, descargadas desde sus
+                      fuentes oficiales.
+                    </p>
+                  </details>
+
+                  <details className="group bg-surface-canvas rounded-xl border border-border-hairline p-5 [&_summary::-webkit-details-marker]:hidden shadow-2xs">
+                    <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-primary list-none select-none">
+                      <span>¿Es mejor aplicar todos los cambios de una vez?</span>
+                      <span className="ml-4 shrink-0 text-secondary font-bold text-lg transition-transform group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-3 font-body text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-border-hairline pt-3">
+                      No. Es preferible realizar un cambio, repetir las mediciones y
+                      comprobar el resultado antes de pasar al siguiente. De este modo
+                      reduces la dificultad de identificar qué ha funcionado y qué podría
+                      haber causado un problema.
+                    </p>
+                  </details>
+                </div>
+              </section>
+
+              {/* Pie de artículo con enlaces internos recomendados */}
+              <div className="pt-8 border-t border-border-hairline space-y-4">
+                <h3 className="font-headline text-base font-bold text-primary">
+                  Siguientes guías recomendadas en MyOfixina
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Link
+                    href="/quitar-proteccion-escritura-usb"
+                    className="p-4 rounded-xl bg-surface-canvas border border-border-hairline hover:border-secondary transition-all group block shadow-2xs"
+                  >
+                    <span className="font-mono text-xs text-secondary font-semibold uppercase">
+                      Almacenamiento
+                    </span>
+                    <h4 className="font-headline font-bold text-sm sm:text-base text-primary group-hover:text-secondary transition-colors mt-1">
+                      Cómo quitar la protección contra escritura de una memoria USB
+                    </h4>
+                    <p className="font-body text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+                      Desbloquea pendrives con atributos de solo lectura mediante comandos nativos sin perder datos.
+                    </p>
+                  </Link>
+
+                  <Link
+                    href="/#areas"
+                    className="p-4 rounded-xl bg-surface-canvas border border-border-hairline hover:border-secondary transition-all group block shadow-2xs"
+                  >
+                    <span className="font-mono text-xs text-secondary font-semibold uppercase">
+                      Diagnóstico
+                    </span>
+                    <h4 className="font-headline font-bold text-sm sm:text-base text-primary group-hover:text-secondary transition-colors mt-1">
+                      Explorar las áreas prioritarias de rendimiento
+                    </h4>
+                    <p className="font-body text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+                      Consulta soluciones para caídas de FPS en juegos, problemas de temperatura y errores comunes.
+                    </p>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Botón de retorno al inicio */}
+              <footer className="pt-6 border-t border-border-hairline text-center">
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:text-primary transition-colors"
                 >
-                  <p>
-                    Antes de cerrar o desinstalar un programa que no reconozcas,
-                    busca su nombre exacto y confirma para qué sirve. Algunos
-                    procesos del sistema y servicios del fabricante son necesarios
-                    para el funcionamiento normal del equipo. Tampoco debes
-                    desactivar la protección de seguridad de Windows para intentar
-                    liberar recursos.
-                  </p>
-                </Callout>
+                  ← Volver a la portada de MyOfixina
+                </Link>
+              </footer>
+            </article>
 
-                {/* Bloque Comprobación */}
-                <div className="mt-5 p-4 sm:p-5 rounded-xl bg-quick-answer-bg/60 border border-brand-teal-dark/30">
-                  <div className="flex items-center gap-2 mb-2 text-brand-teal-dark font-heading font-bold text-sm sm:text-base">
-                    <span aria-hidden="true">✓</span>
-                    <h4>Cómo comprobarlo</h4>
-                  </div>
-                  <p className="text-xs sm:text-sm text-brand-navy leading-relaxed">
-                    Identifica primero el proceso, averigua su función y decide si
-                    puedes reducir su actividad de forma segura. Después, repite la
-                    misma tarea y comprueba si el consumo de recursos o los síntomas
-                    han mejorado.
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
-        </section>
-
-        {/* 6. Mantenimiento físico */}
-        <section className="mb-12" aria-labelledby="fisico-heading">
-          <div className="border-b border-border-subtle pb-3 mb-8">
-            <h2
-              id="fisico-heading"
-              className="font-heading text-xl sm:text-2xl font-bold text-brand-navy tracking-tight"
-            >
-              Mantenimiento físico: cuándo puede ayudar
-            </h2>
-            <p className="text-xs sm:text-sm text-brand-navy mt-1">
-              La refrigeración y su impacto causal directo en la limitación térmica.
-            </p>
-          </div>
-
-          <div className="bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-xs">
-            <div className="flex items-center gap-3 mb-4">
-              <span
-                className="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center text-sm font-extrabold shrink-0"
-                aria-hidden="true"
-              >
-                6
-              </span>
-              <h3 className="font-heading font-bold text-lg sm:text-xl text-brand-navy tracking-tight">
-                Revisa la acumulación de polvo y la refrigeración
-              </h3>
-            </div>
-
-            <div className="text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] space-y-4">
-              <p>
-                El polvo acumulado puede dificultar la refrigeración de un PC. Si
-                provoca temperaturas elevadas, el procesador o la tarjeta gráfica
-                pueden reducir su rendimiento para mantenerse dentro de sus
-                límites térmicos de seguridad (estrangulamiento térmico o{" "}
-                <em>thermal throttling</em>).
-              </p>
-
-              {/* Cadena causal */}
-              <div className="p-4 rounded-xl bg-surface border border-border-subtle my-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">
-                  Cadena causal que debemos investigar:
-                </p>
-                <div className="text-xs sm:text-sm font-medium text-brand-navy flex flex-wrap items-center gap-1.5 leading-relaxed">
-                  <span className="bg-slate-100 px-2 py-1 rounded">Polvo acumulado</span>
-                  <span className="text-brand-teal-dark font-bold">→</span>
-                  <span className="bg-slate-100 px-2 py-1 rounded">Peor refrigeración</span>
-                  <span className="text-brand-teal-dark font-bold">→</span>
-                  <span className="bg-amber-100 text-amber-950 px-2 py-1 rounded">Temperaturas elevadas</span>
-                  <span className="text-brand-teal-dark font-bold">→</span>
-                  <span className="bg-amber-100 text-amber-950 px-2 py-1 rounded">Posible limitación térmica</span>
-                  <span className="text-brand-teal-dark font-bold">→</span>
-                  <span className="bg-red-100 text-red-950 px-2 py-1 rounded font-semibold">Pérdida de rendimiento</span>
-                </div>
-              </div>
-
-              <p>
-                Esto no significa que todos los ordenadores con polvo estén
-                perdiendo rendimiento necesariamente. Si las temperaturas son
-                adecuadas y el hardware funciona con normalidad, una limpieza no
-                tiene por qué producir una mejora perceptible en velocidad.
-              </p>
-
-              <p>
-                En un PC de sobremesa, puedes inspeccionar las entradas de aire y
-                los ventiladores. Si decides limpiar el interior, apaga el equipo,
-                desconéctalo de la corriente y sigue las precauciones adecuadas
-                para evitar daños por electricidad estática o manipulación
-                incorrecta.
-              </p>
-
-              <Callout
-                type="warning"
-                title="Precaución con la manipulación física"
-                className="my-4"
-              >
-                <p>
-                  No fuerces ventiladores ni introduzcas objetos en los
-                  componentes. Si necesitas abrir un portátil y no tienes
-                  experiencia previa, valora acudir a un profesional en lugar de
-                  arriesgarte a dañar conectores o pistas del equipo. La limpieza
-                  puede realizarse sin comprar nada si ya dispones de los medios
-                  adecuados y puedes hacerla de forma segura. Si necesitas
-                  herramientas o materiales específicos, deja de ser una
-                  intervención completamente gratuita.
-                </p>
-              </Callout>
-
-              {/* Bloque Comprobación */}
-              <div className="mt-5 p-4 sm:p-5 rounded-xl bg-quick-answer-bg/60 border border-brand-teal-dark/30">
-                <div className="flex items-center gap-2 mb-2 text-brand-teal-dark font-heading font-bold text-sm sm:text-base">
-                  <span aria-hidden="true">✓</span>
-                  <h4>Cómo comprobarlo</h4>
-                </div>
-                <p className="text-xs sm:text-sm text-brand-navy leading-relaxed">
-                  Si tienes herramientas para medir temperaturas, registra los
-                  valores antes y después bajo una carga comparable. Observa
-                  también si cambian las frecuencias de reloj, el nivel de ruido o el
-                  rendimiento durante esa tarea. Si las temperaturas ya eran
-                  correctas antes de limpiar, no des por hecho que la limpieza
-                  aumentará los FPS o la velocidad.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 7. Lo que no incluimos a propósito */}
-        <section
-          className="mb-12 bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-xs"
-          aria-labelledby="no-incluimos-heading"
-        >
-          <h2
-            id="no-incluimos-heading"
-            className="font-heading font-bold text-xl sm:text-2xl text-brand-navy tracking-tight mb-4"
-          >
-            Lo que no incluimos aquí a propósito
-          </h2>
-
-          <div className="text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] space-y-4">
-            <p>
-              No vas a encontrar promesas como «duplica el rendimiento de tu PC» ni
-              enlaces a descargas de programas que prometen limpiar y acelerar
-              automáticamente todo el sistema.
-            </p>
-            <p>
-              Este tipo de herramientas de terceros no sustituye a entender qué
-              estás cambiando y por qué. Algunas pueden realizar modificaciones
-              innecesarias o poco transparentes en Windows, y no todas ofrecen
-              beneficios demostrables en cada equipo.
-            </p>
-            <p>
-              Tampoco incluimos modificaciones indiscriminadas del registro,
-              desactivación masiva de servicios de Windows ni cambios en la
-              configuración de seguridad destinados únicamente a liberar unos
-              pocos megabytes de memoria.
-            </p>
-            <p className="font-semibold text-brand-navy">
-              Preferimos que apliques menos cambios, pero que entiendas su
-              función, sus límites reales y cómo volver atrás si algo sale mal.
-            </p>
-          </div>
-        </section>
-
-        {/* 8. Riesgos y matices */}
-        <section
-          className="mb-12 bg-amber-50/60 border border-amber-500/40 rounded-2xl p-6 sm:p-8"
-          aria-labelledby="riesgos-heading"
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <span
-              className="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-2xs"
-              aria-hidden="true"
-            >
-              !
-            </span>
-            <h2
-              id="riesgos-heading"
-              className="font-heading font-bold text-lg sm:text-xl text-brand-navy tracking-tight"
-            >
-              Riesgos y matices que debes tener en cuenta
-            </h2>
-          </div>
-
-          <ul className="space-y-3 text-[15px] sm:text-base text-brand-navy leading-[1.68]">
-            <li className="flex items-start gap-2.5">
-              <span className="text-amber-700 font-bold mt-0.5">•</span>
-              <span>
-                <strong className="font-semibold text-brand-navy">No existe un ajuste que lo arregle todo:</strong> Cada cambio puede aportar una mejora pequeña o ninguna. El resultado depende del estado inicial del equipo.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="text-amber-700 font-bold mt-0.5">•</span>
-              <span>
-                <strong className="font-semibold text-brand-navy">El diagnóstico determina qué merece la pena probar:</strong> Si el procesador, la memoria o el almacenamiento están realmente limitando la tarea que realizas, optimizar Windows puede aliviar algunos síntomas, pero no eliminar la limitación física.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="text-amber-700 font-bold mt-0.5">•</span>
-              <span>
-                <strong className="font-semibold text-brand-navy">No desactives funciones de seguridad para ganar rendimiento:</strong> El posible ahorro de recursos no justifica dejar el equipo desprotegido frente a amenazas.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="text-amber-700 font-bold mt-0.5">•</span>
-              <span>
-                <strong className="font-semibold text-brand-navy">Investiga antes de desinstalar:</strong> Dedicar unos minutos a identificar un proceso es siempre preferible a eliminar un componente necesario.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="text-amber-700 font-bold mt-0.5">•</span>
-              <span>
-                <strong className="font-semibold text-brand-navy">Cambia una cosa cada vez:</strong> Así podrás atribuir mejor cualquier mejora o problema al cambio que acabas de realizar.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="text-amber-700 font-bold mt-0.5">•</span>
-              <span>
-                <strong className="font-semibold text-brand-navy">Conserva una forma de revertir el cambio:</strong> Antes de modificar una configuración, asegúrate de saber cómo recuperarla.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="text-amber-700 font-bold mt-0.5">•</span>
-              <span>
-                <strong className="font-semibold text-brand-navy">No confundas una coincidencia con una mejora demostrada:</strong> Repite las mediciones en condiciones comparables antes de sacar conclusiones definitivas.
-              </span>
-            </li>
-          </ul>
-        </section>
-
-        {/* 9. Resultado esperado */}
-        <section
-          className="mb-12 bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-xs"
-          aria-labelledby="resultado-heading"
-        >
-          <h2
-            id="resultado-heading"
-            className="font-heading font-bold text-xl sm:text-2xl text-brand-navy tracking-tight mb-4"
-          >
-            Resultado esperado
-          </h2>
-
-          <div className="text-[15px] sm:text-[17px] text-brand-navy leading-[1.7] space-y-4">
-            <p>
-              Aplicar estos cambios de forma progresiva puede mejorar la capacidad
-              de respuesta de un PC antiguo, especialmente si acumulaba programas
-              de inicio innecesarios, tenía poco espacio disponible o sufría
-              problemas de refrigeración.
-            </p>
-            <p>
-              La magnitud de la mejora depende del estado inicial del equipo y de
-              la causa real de la lentitud. No existe un porcentaje universal que
-              podamos prometer.
-            </p>
-
-            <div className="p-4 rounded-xl bg-slate-50 border border-border-subtle my-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-navy mb-2">
-                Secuencia recomendada de actuación:
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 bg-brand-navy text-white px-4 py-3 rounded-lg text-xs sm:text-sm font-heading font-bold">
-                <span>1. DIAGNOSTICAR</span>
-                <span className="text-action-lime hidden sm:inline" aria-hidden="true">→</span>
-                <span>2. OPTIMIZAR</span>
-                <span className="text-action-lime hidden sm:inline" aria-hidden="true">→</span>
-                <span>3. MEDIR</span>
-                <span className="text-action-lime hidden sm:inline" aria-hidden="true">→</span>
-                <span>4. DECIDIR</span>
-              </div>
-            </div>
-
-            <p>
-              Si después de revisar estos aspectos el equipo sigue funcionando
-              mal, el siguiente paso es investigar qué componente o condición
-              limita su rendimiento antes de decidir si necesitas gastar dinero.
-            </p>
-            <p className="font-semibold text-brand-navy">
-              La finalidad no es aplicar todos los cambios posibles, sino encontrar
-              los que resultan verdaderamente útiles para tu PC.
-            </p>
-          </div>
-        </section>
-
-        {/* 10. Preguntas frecuentes (FAQ) */}
-        <section className="mb-12" aria-labelledby="faq-heading">
-          <div className="border-b border-border-subtle pb-3 mb-6">
-            <h2
-              id="faq-heading"
-              className="font-heading text-xl sm:text-2xl font-bold text-brand-navy tracking-tight"
-            >
-              Preguntas frecuentes
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            <details className="group bg-surface rounded-xl border border-border-subtle p-5 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-brand-navy list-none select-none">
-                <span>¿Cuánto puede mejorar realmente mi PC con estos cambios?</span>
-                <span className="ml-4 shrink-0 text-brand-teal-dark font-bold text-lg transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-[15px] sm:text-base text-brand-navy leading-relaxed border-t border-border-subtle pt-3">
-                Depende del estado inicial del equipo. Un ordenador que lleva años
-                acumulando programas de inicio o que sufre un problema concreto de
-                mantenimiento puede beneficiarse más que otro que ya está bien
-                configurado. No existe un porcentaje universal. Mide tu punto de
-                partida y compara los resultados después de cada cambio.
-              </p>
-            </details>
-
-            <details className="group bg-surface rounded-xl border border-border-subtle p-5 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-brand-navy list-none select-none">
-                <span>¿Es seguro desactivar programas de inicio?</span>
-                <span className="ml-4 shrink-0 text-brand-teal-dark font-bold text-lg transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-[15px] sm:text-base text-brand-navy leading-relaxed border-t border-border-subtle pt-3">
-                Puede serlo si identificas correctamente los programas y
-                desactivas únicamente aquellos que no necesitas iniciar
-                automáticamente. No desactives componentes de seguridad,
-                controladores o utilidades esenciales sin saber qué hacen.
-                Desactivar un programa del inicio normalmente no lo desinstala, y
-                puedes volver a habilitarlo si lo necesitas.
-              </p>
-            </details>
-
-            <details className="group bg-surface rounded-xl border border-border-subtle p-5 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-brand-navy list-none select-none">
-                <span>¿Vale la pena limpiar el polvo si mi PC no hace mucho ruido?</span>
-                <span className="ml-4 shrink-0 text-brand-teal-dark font-bold text-lg transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-[15px] sm:text-base text-brand-navy leading-relaxed border-t border-border-subtle pt-3">
-                Puede merecer la pena como mantenimiento, pero el ruido no es
-                suficiente para determinar si existe un problema térmico. Si
-                sospechas que el polvo está limitando el rendimiento, compara las
-                temperaturas y el comportamiento del equipo bajo una carga similar
-                antes y después de la limpieza.
-              </p>
-            </details>
-
-            <details className="group bg-surface rounded-xl border border-border-subtle p-5 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-brand-navy list-none select-none">
-                <span>¿Y si después de todo esto mi PC sigue yendo lento?</span>
-                <span className="ml-4 shrink-0 text-brand-teal-dark font-bold text-lg transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-[15px] sm:text-base text-brand-navy leading-relaxed border-t border-border-subtle pt-3">
-                Es posible que el problema esté relacionado con el hardware, el
-                almacenamiento, las temperaturas, una aplicación concreta u otra
-                causa que todavía no hayas identificado. El siguiente paso es
-                investigar qué limita realmente el rendimiento antes de comprar
-                componentes o realizar cambios más complejos.
-              </p>
-            </details>
-
-            <details className="group bg-surface rounded-xl border border-border-subtle p-5 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-brand-navy list-none select-none">
-                <span>¿Tengo que instalar un programa para optimizar mi PC?</span>
-                <span className="ml-4 shrink-0 text-brand-teal-dark font-bold text-lg transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-[15px] sm:text-base text-brand-navy leading-relaxed border-t border-border-subtle pt-3">
-                No necesariamente. Para revisar programas de inicio, procesos,
-                almacenamiento y efectos visuales puedes empezar con herramientas
-                integradas en Windows. Si necesitas investigar temperaturas,
-                frecuencias o comportamiento bajo carga, puedes valorar
-                herramientas de monitorización adecuadas, descargadas desde sus
-                fuentes oficiales.
-              </p>
-            </details>
-
-            <details className="group bg-surface rounded-xl border border-border-subtle p-5 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex items-center justify-between cursor-pointer font-heading font-bold text-base sm:text-lg text-brand-navy list-none select-none">
-                <span>¿Es mejor aplicar todos los cambios de una vez?</span>
-                <span className="ml-4 shrink-0 text-brand-teal-dark font-bold text-lg transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-[15px] sm:text-base text-brand-navy leading-relaxed border-t border-border-subtle pt-3">
-                No. Es preferible realizar un cambio, repetir las mediciones y
-                comprobar el resultado antes de pasar al siguiente. De este modo
-                reduces la dificultad de identificar qué ha funcionado y qué podría
-                haber causado un problema.
-              </p>
-            </details>
-          </div>
-        </section>
-
-        {/* 11. Enlace de retorno */}
-        <footer className="mt-12 pt-8 border-t border-border-subtle text-center">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-teal-dark hover:underline"
-          >
-            ← Volver a la página principal de MyOfixina
-          </Link>
-        </footer>
-      </article>
+        </div>
+      </main>
     </>
   );
 }

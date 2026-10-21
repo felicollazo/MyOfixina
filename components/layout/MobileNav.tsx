@@ -12,6 +12,11 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   {
+    name: "PC Setup — Diagnóstico",
+    href: "/pc-setup",
+    description: "Diagnóstico personalizado y puesta a punto de tu equipo",
+  },
+  {
     name: "PC lento",
     href: "/rendimiento/mejorar-pc-antiguo-sin-gastar-dinero",
     description: "Mejora el arranque y rendimiento de tu ordenador",
