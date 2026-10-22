@@ -27,6 +27,15 @@ const PUBLISHED_ARTICLES: PublishedArticleItem[] = [
     image: "/images/card-pc-antiguo.jpg",
     imageAlt: "Ilustración de componentes de PC y placa base con trazado de telemetría de optimización",
   },
+  {
+    slug: "mas-fps-pc-gama-baja",
+    title: "Cómo conseguir más FPS en un PC de gama baja: qué ajustes tocar y cuáles no",
+    description:
+      "Guía práctica de Windows 11: aplicaciones de inicio, plan de energía, limpieza de disco, controladores oficiales y qué ajustes evitar.",
+    href: "/rendimiento/mas-fps-pc-gama-baja",
+    image: "/images/card-mas-fps.svg",
+    imageAlt: "Tarjeta editorial de MyOfixina: Guía de optimización práctica de Windows 11 para videojuegos",
+  },
 ];
 
 export default function Home() {
