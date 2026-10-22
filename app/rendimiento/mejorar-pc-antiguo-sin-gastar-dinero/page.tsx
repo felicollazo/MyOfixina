@@ -360,6 +360,30 @@ export default function MejorarPCAntiguoPage() {
             </div>
           </section>
 
+          {/* Lectura complementaria: Optimización para videojuegos */}
+          <section className="mt-8">
+            <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider font-semibold block mb-1">
+                  Guía de rendimiento gráfico
+                </span>
+                <h4 className="text-sm sm:text-base font-bold text-white">
+                  ¿Buscas más fotogramas y menos tirones en juegos?
+                </h4>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Aprende qué ajustes gráficos tocar primero, cómo forzar la GPU dedicada y qué trucos evitar.
+                </p>
+              </div>
+              <Link
+                href="/rendimiento/mas-fps-pc-gama-baja"
+                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-semibold text-xs border border-slate-700 transition-colors"
+              >
+                <span>Ver guía de FPS</span>
+                <IconArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </section>
+
           {/* Enlace de regreso al inicio */}
           <footer className="mt-12 text-center">
             <Link
